@@ -111,11 +111,8 @@ export function SiteHeader() {
       <span className="scroll-bar" aria-hidden="true" />
       <nav className="nav-bar" aria-label="Primary">
         <a className="brand" href="#top" aria-label={`${person.fullName}, back to top`}>
-          <Monogram size={34} />
-          <span className="brand-text">
-            {person.fullName}
-            <small>{person.role}</small>
-          </span>
+          <Monogram size={32} />
+          <span className="brand-text">{person.fullName}</span>
         </a>
         <div className="nav-end">
           <div className="nav-links">

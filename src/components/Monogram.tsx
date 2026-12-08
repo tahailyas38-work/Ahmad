@@ -16,7 +16,7 @@ export function Monogram({ size = 36, className, title }: Props) {
       aria-hidden={title ? undefined : true}
       aria-label={title}
     >
-      <rect width="40" height="40" rx="8" fill="var(--mono-bg, #0b1724)" />
+      <rect width="40" height="40" rx="8" fill="var(--mono-bg, #0f1e30)" />
       <path
         d="M6.5 30 L13.5 10 L20.5 30 M17.5 30 L24.5 10 L33.5 30"
         fill="none"
@@ -28,7 +28,7 @@ export function Monogram({ size = 36, className, title }: Props) {
       <path
         d="M9.5 23.5 L17 21.5 L23 22.5 L31 18.5"
         fill="none"
-        stroke="var(--mono-accent, #d9b56e)"
+        stroke="var(--mono-accent, #9fb3c8)"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"

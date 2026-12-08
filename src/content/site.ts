@@ -22,6 +22,7 @@ export const person = {
 
 export const navigation = [
   { id: "about", label: "About" },
+  { id: "journey", label: "Journey" },
   { id: "work", label: "Work" },
   { id: "ventures", label: "Ventures" },
   { id: "milestones", label: "Recognition" },
@@ -54,6 +55,13 @@ export const about = {
   body: "I build and direct companies, and I am also active in real estate investments and stocks and commodities. I have experience in Hong Kong, and was selected to participate in CUPP and present Van‑ber during the London programme. I like exploring new opportunities and building things from the ground up.",
   /** Small facts already stated in the body. */
   tags: ["Hong Kong", "CUPP", "London programme", "Van‑ber"],
+  /** The same facts as the body, set out as a short fact sheet. */
+  facts: [
+    { label: "Experience", value: "Hong Kong" },
+    { label: "Programme", value: "CUPP, Cyberport" },
+    { label: "Presented", value: "Van‑ber, in London" },
+    { label: "Also active in", value: "Real estate, stocks & commodities" },
+  ],
 };
 
 export const journey = {
@@ -267,6 +275,19 @@ export const milestones = {
       text: "I presented the Van‑ber concept to investors and industry professionals.",
       place: "London",
     },
+  ],
+};
+
+/** Places named across the story, shown with their live local time. */
+export const reach = {
+  heading: "Where the Work Happens",
+  line: "The places behind the companies, the programme, and the trade routes.",
+  places: [
+    { name: "Hong Kong", zone: "Asia/Hong_Kong", note: "Van‑ber and the CUPP programme." },
+    { name: "London", zone: "Europe/London", note: "The CUPP bootcamp and the Van‑ber presentation." },
+    { name: "China", zone: "Asia/Shanghai", note: "Products sourced through AJ Sourcing." },
+    { name: "Japan", zone: "Asia/Tokyo", note: "Cars imported by Phantom Imports." },
+    { name: "Pakistan", zone: "Asia/Karachi", note: "IT Traders Pakistan and its brands." },
   ],
 };
 

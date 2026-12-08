@@ -66,24 +66,28 @@ function RouteMap() {
 
 export function Milestones() {
   return (
-    <section className="milestones" id="milestones" aria-labelledby="milestones-heading">
-      <div className="shell">
-        <Reveal className="mile-intro">
-          <p className="eyebrow">05 · Recognition</p>
-          <h2 id="milestones-heading">{milestones.heading}</h2>
-          <p>{milestones.line}</p>
-        </Reveal>
-        <div className="mile-split">
+    <section className="section milestones" id="milestones" aria-labelledby="milestones-heading">
+      <div className="shell split">
+        <div className="split-side">
+          <Reveal>
+            <p className="label">05 — Recognition</p>
+            <h2 id="milestones-heading">{milestones.heading}</h2>
+            <p className="mile-line">{milestones.line}</p>
+          </Reveal>
+        </div>
+        <div className="split-main">
+          <RouteMap />
           <Reveal as="ol" className="mile-steps">
             {milestones.highlights.map((item, i) => {
               const Icon = icons[i] ?? Award;
               return (
                 <li key={item.title} style={stagger(i)}>
-                  <span className="mile-icon">
-                    <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
-                  </span>
+                  <span className="num">{String(i + 1).padStart(2, "0")}</span>
                   <div>
-                    <p className="mile-place">{item.place}</p>
+                    <p className="label mile-place">
+                      <Icon size={14} strokeWidth={1.8} aria-hidden="true" />
+                      {item.place}
+                    </p>
                     <h3>{item.title}</h3>
                     <p>{item.text}</p>
                   </div>
@@ -91,7 +95,6 @@ export function Milestones() {
               );
             })}
           </Reveal>
-          <RouteMap />
         </div>
       </div>
     </section>

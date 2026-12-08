@@ -1,28 +1,23 @@
-import { useEffect, useState } from "react";
-import { ArrowRight } from "lucide-react";
-import { hero, metrics, ventures } from "../content/site";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDownRight, ArrowRight } from "lucide-react";
+import { contact, hero, metrics, person, ventures } from "../content/site";
 import { CountUp } from "./CountUp";
-import { HeroCanvas } from "./HeroCanvas";
-import { prefersReducedMotion } from "./useInView";
+import { prefersReducedMotion, useScrollVar } from "./useInView";
 
+/** "Working in …" cycles through the areas of work. */
 function AreaTicker() {
-  const [index, setIndex] = useState(0);
-
+  const [i, setI] = useState(0);
   useEffect(() => {
     if (prefersReducedMotion()) return;
-    const id = window.setInterval(() => {
-      setIndex((i) => (i + 1) % hero.areas.length);
-    }, 2200);
+    const id = window.setInterval(() => setI((n) => (n + 1) % hero.areas.length), 2600);
     return () => window.clearInterval(id);
   }, []);
-
   return (
-    <p className="hero-ticker">
-      <span className="ticker-dot" aria-hidden="true" />
+    <p className="ticker">
       <span className="ticker-label">Working in</span>
       <span className="ticker-window" aria-hidden="true">
-        <span className="ticker-word" key={index}>
-          {hero.areas[index]}
+        <span key={i} className="ticker-word">
+          {hero.areas[i]}
         </span>
       </span>
       <span className="sr-only">{hero.areas.join(", ")}</span>
@@ -30,62 +25,91 @@ function AreaTicker() {
   );
 }
 
-function LogoMarquee() {
-  const logos = ventures.items.filter((v) => v.logo);
-  const row = [...logos, ...logos];
-  return (
-    <div className="marquee" aria-hidden="true">
-      <div className="marquee-track">
-        {row.map((v, i) => (
-          <img key={`${v.name}-${i}`} src={v.logo} alt="" loading="lazy" decoding="async" />
-        ))}
-      </div>
-    </div>
-  );
-}
+const logos = ventures.items.filter((v) => v.logo);
 
 export function Hero() {
+  const media = useRef<HTMLDivElement>(null);
+  useScrollVar(media);
+  const href = contact.email ? `mailto:${contact.email}` : "#connect";
+
   return (
-    <section className="hero" aria-labelledby="intro-heading">
-      <HeroCanvas />
-      <div className="hero-glow" aria-hidden="true" />
-      <div className="hero-stage">
+    <section className="hero" aria-labelledby="hero-heading">
+      <div className="shell hero-top">
         <div className="hero-title">
-          <div className="hero-kicker">
-            <p className="hero-focus">{hero.focus}</p>
-            <p className="hero-goal">{hero.goal}</p>
-          </div>
-          <h1 id="intro-heading" aria-label={hero.heading}>
-            {hero.heading.split("").map((ch, i) => (
-              <span className="char" key={i} aria-hidden="true">
-                {ch}
-              </span>
-            ))}
+          <p className="label hero-kicker">
+            <span>{hero.focus}</span>
+            <span className="kicker-rule" aria-hidden="true" />
+            <span>{hero.goal}</span>
+          </p>
+          <h1 id="hero-heading" aria-label={`${person.fullName}, ${hero.heading}`}>
+            <span className="line">
+              <span>{person.fullName}</span>
+            </span>
+            <span className="line">
+              <em>{hero.heading}</em>
+            </span>
           </h1>
-          <AreaTicker />
         </div>
-        <div className="hero-lower">
-          <ul className="hero-stats">
-            {metrics.map((metric) => (
-              <li key={metric.label}>
-                <strong>
-                  <CountUp value={metric.value} />
-                  {metric.suffix}
-                </strong>
-                <span>{metric.label}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="hero-aside">
-            <p className="hero-line">{hero.line}</p>
-            <a className="btn btn-brass" href="#connect">
+        <div className="hero-aside">
+          <p>{hero.line}</p>
+          <div className="hero-actions">
+            <a className="btn btn-primary" href={href}>
               {hero.cta}
               <ArrowRight size={18} aria-hidden="true" />
+            </a>
+            <a className="link-arrow" href="#ventures">
+              View ventures
+              <ArrowDownRight size={18} aria-hidden="true" />
             </a>
           </div>
         </div>
       </div>
-      <LogoMarquee />
+
+      <div className="shell">
+        <div className="hero-media" ref={media}>
+          <img src="/images/quote-business.jpg" alt="" width={1280} height={720} />
+          <div className="hero-card">
+            <AreaTicker />
+            <dl className="hero-stats">
+              {metrics.map((m) => (
+                <div key={m.label}>
+                  <dt>{m.label}</dt>
+                  <dd>
+                    <CountUp value={m.value} />
+                    {m.suffix}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+
+        <ol className="hero-areas">
+          {hero.areas.map((area, i) => (
+            <li key={area}>
+              <a href="#work">
+                <span className="num">{String(i + 1).padStart(2, "0")}</span>
+                {area}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="logo-strip" aria-label="Companies">
+        <div className="shell logo-row">
+          <p className="label">Companies</p>
+          <div className="marquee">
+            <ul className="marquee-track">
+              {[...logos, ...logos].map((v, i) => (
+                <li key={`${v.name}-${i}`} aria-hidden={i >= logos.length ? true : undefined}>
+                  <img src={v.logo} alt={i < logos.length ? v.name : ""} loading="lazy" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
