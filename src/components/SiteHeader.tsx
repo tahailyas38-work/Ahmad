@@ -15,6 +15,11 @@ export function SiteHeader() {
 
     const update = () => {
       setScrolled(window.scrollY > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      document.documentElement.style.setProperty(
+        "--scroll",
+        max > 0 ? (window.scrollY / max).toFixed(4) : "0",
+      );
       const line = window.scrollY + Math.round(window.innerHeight * 0.4);
       let active = "";
       const items = [...navigation.map((item) => item.id), "connect"];
@@ -103,6 +108,7 @@ export function SiteHeader() {
         .join(" ")}
       id="top"
     >
+      <span className="scroll-bar" aria-hidden="true" />
       <nav className="nav-bar" aria-label="Primary">
         <a className="brand" href="#top" aria-label={`${person.fullName}, back to top`}>
           <Monogram size={34} />
@@ -128,7 +134,7 @@ export function SiteHeader() {
             href="#connect"
             aria-current={current === "connect" ? "true" : undefined}
           >
-            Pitch your company
+            Connect via Email
           </a>
         </div>
         <button
@@ -160,7 +166,7 @@ export function SiteHeader() {
           </a>
         ))}
         <a className="nav-cta" href="#connect" onClick={close}>
-          Pitch your company
+          Connect via Email
         </a>
       </div>
     </header>

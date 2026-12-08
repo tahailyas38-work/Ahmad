@@ -1,136 +1,91 @@
+import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { hero, proof, record, thesis } from "../content/site";
+import { hero, metrics, ventures } from "../content/site";
 import { CountUp } from "./CountUp";
-import { Monogram } from "./Monogram";
+import { HeroCanvas } from "./HeroCanvas";
+import { prefersReducedMotion } from "./useInView";
 
-const W = 320;
-const H = 150;
-const PAD = { l: 8, r: 18, t: 16, b: 24 };
-const MAX = 10;
+function AreaTicker() {
+  const [index, setIndex] = useState(0);
 
-function chartPoints() {
-  const n = record.series.length;
-  return record.series.map((d, i) => ({
-    ...d,
-    x: PAD.l + (i * (W - PAD.l - PAD.r)) / (n - 1),
-    y: PAD.t + (1 - d.value / MAX) * (H - PAD.t - PAD.b),
-  }));
-}
-
-function HeroPanel() {
-  const pts = chartPoints();
-  const line = pts.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
-  const base = H - PAD.b;
-  const area = `${line} L${pts[pts.length - 1].x} ${base} L${pts[0].x} ${base} Z`;
-  const last = pts[pts.length - 1];
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const id = window.setInterval(() => {
+      setIndex((i) => (i + 1) % hero.areas.length);
+    }, 2200);
+    return () => window.clearInterval(id);
+  }, []);
 
   return (
-    <figure className="hero-panel" aria-label="Companies built or backed, 2022 to 2026, and focus by sector">
-      <div className="panel-top">
-        <div>
-          <p className="panel-label">Companies built or backed</p>
-          <p className="panel-value">
-            <span className="hero-count">9</span>
-            <small>+7 since 2022</small>
-          </p>
-        </div>
-        <Monogram size={34} className="panel-mono" />
-      </div>
+    <p className="hero-ticker">
+      <span className="ticker-dot" aria-hidden="true" />
+      <span className="ticker-label">Working in</span>
+      <span className="ticker-window" aria-hidden="true">
+        <span className="ticker-word" key={index}>
+          {hero.areas[index]}
+        </span>
+      </span>
+      <span className="sr-only">{hero.areas.join(", ")}</span>
+    </p>
+  );
+}
 
-      <svg className="hero-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Cumulative companies: 2 in 2022, 2 in 2023, 3 in 2024, 4 in 2025, 9 in 2026.">
-        <defs>
-          <linearGradient id="heroArea" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--teal-400)" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="var(--teal-400)" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        {[0.25, 0.5, 0.75].map((f) => (
-          <line
-            key={f}
-            x1={PAD.l}
-            x2={W - PAD.r}
-            y1={PAD.t + f * (H - PAD.t - PAD.b)}
-            y2={PAD.t + f * (H - PAD.t - PAD.b)}
-            className="grid-line"
-          />
+function LogoMarquee() {
+  const logos = ventures.items.filter((v) => v.logo);
+  const row = [...logos, ...logos];
+  return (
+    <div className="marquee" aria-hidden="true">
+      <div className="marquee-track">
+        {row.map((v, i) => (
+          <img key={`${v.name}-${i}`} src={v.logo} alt="" loading="lazy" decoding="async" />
         ))}
-        <path d={area} fill="url(#heroArea)" className="hero-area" />
-        <path d={line} className="hero-line-path" pathLength={1} />
-        {pts.map((p) => (
-          <g key={p.year}>
-            <circle cx={p.x} cy={p.y} r={p === last ? 4.5 : 3} className={p === last ? "dot dot-last" : "dot"} />
-            <text x={p.x} y={H - 6} textAnchor="middle" className="axis-label">
-              {p.year}
-            </text>
-          </g>
-        ))}
-      </svg>
-
-      <div className="panel-alloc">
-        <p className="panel-label">Focus by sector</p>
-        <div className="alloc-bar" aria-hidden="true">
-          {thesis.sectors.map((s, i) => (
-            <span key={s.id} className={`alloc-seg c${i}`} style={{ flexGrow: s.weight }} />
-          ))}
-        </div>
-        <ul className="alloc-legend">
-          {thesis.sectors.map((s, i) => (
-            <li key={s.id}>
-              <i className={`swatch c${i}`} aria-hidden="true" />
-              {s.short}
-            </li>
-          ))}
-        </ul>
       </div>
-    </figure>
+    </div>
   );
 }
 
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="intro-heading">
-      <div className="hero-grid-bg" aria-hidden="true" />
+      <HeroCanvas />
       <div className="hero-glow" aria-hidden="true" />
-      <div className="shell hero-inner">
-        <div className="hero-copy">
-          <p className="hero-eyebrow">
-            <span className="pulse" aria-hidden="true" />
-            {hero.eyebrow}
-          </p>
-          <h1 id="intro-heading">
-            {hero.heading.map((part, i) => (
-              <span className="line-mask" key={part}>
-                <span className={`line${i === 1 ? " accent" : ""}`}>{part}</span>
+      <div className="hero-stage">
+        <div className="hero-title">
+          <div className="hero-kicker">
+            <p className="hero-focus">{hero.focus}</p>
+            <p className="hero-goal">{hero.goal}</p>
+          </div>
+          <h1 id="intro-heading" aria-label={hero.heading}>
+            {hero.heading.split("").map((ch, i) => (
+              <span className="char" key={i} aria-hidden="true">
+                {ch}
               </span>
             ))}
           </h1>
-          <p className="hero-line">{hero.line}</p>
-          <div className="hero-actions">
-            <a className="btn btn-brass" href={hero.primary.href}>
-              {hero.primary.label}
+          <AreaTicker />
+        </div>
+        <div className="hero-lower">
+          <ul className="hero-stats">
+            {metrics.map((metric) => (
+              <li key={metric.label}>
+                <strong>
+                  <CountUp value={metric.value} />
+                  {metric.suffix}
+                </strong>
+                <span>{metric.label}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="hero-aside">
+            <p className="hero-line">{hero.line}</p>
+            <a className="btn btn-brass" href="#connect">
+              {hero.cta}
               <ArrowRight size={18} aria-hidden="true" />
-            </a>
-            <a className="btn btn-ghost" href={hero.secondary.href}>
-              {hero.secondary.label}
             </a>
           </div>
         </div>
-        <HeroPanel />
       </div>
-
-      <div className="shell">
-        <ul className="proof" aria-label="At a glance">
-          {proof.map((item) => (
-            <li key={item.label}>
-              <strong>
-                <CountUp value={item.value} />
-                {item.suffix}
-              </strong>
-              <span>{item.label}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <LogoMarquee />
     </section>
   );
 }

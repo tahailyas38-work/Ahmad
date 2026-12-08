@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { prefersReducedMotion, useInView } from "./useInView";
 
 /** Counts from 0 to `value` once visible. Screen readers get the final number. */
-export function CountUp({ value, duration = 1200 }: { value: number; duration?: number }) {
+export function CountUp({ value, duration = 1400 }: { value: number; duration?: number }) {
   const [ref, inView] = useInView<HTMLSpanElement>(0.4);
   const [shown, setShown] = useState(value);
   const [armed, setArmed] = useState(false);
@@ -16,11 +16,10 @@ export function CountUp({ value, duration = 1200 }: { value: number; duration?: 
   useEffect(() => {
     if (!inView || !armed) return;
     let frame = 0;
-    const start = performance.now();
+    const start = performance.now() + 500;
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setShown(Math.round(eased * value));
+      const t = Math.min(1, Math.max(0, (now - start) / duration));
+      setShown(Math.round((1 - Math.pow(1 - t, 3)) * value));
       if (t < 1) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);

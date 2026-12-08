@@ -1,39 +1,35 @@
-# Ahmad Amir site: redesign for review (8 Dec 2026)
+# Ahmad Amir site: UI uplift review
 
-Committed locally on `main`. **Not pushed.** Pushing to `main` deploys to production on Vercel, so wait for your yes.
+Run it with `npm run dev -- --port 5187`, then open http://localhost:5187.
 
-## Run it
+## What stayed the same
+- All copy and the journey come from the live site (ahmadamir.co), in `src/content/site.ts`.
+- The page tells the same story in the same order: Entrepreneur hero, About Me, My Journey, My Work, Businesses & Ventures, quote, CUPP Milestone, Let's Connect.
+- There are no photos of Ahmad's face. The only photos are the fabric hall (Journey) and the city at dusk (quote). An AA monogram stands in for the portrait.
+- Page title, description and OG tags match the live site again.
 
-```bash
-npm run dev -- --port 5187
-```
+## What is new
+- **Hero:** a slowly drifting network of points (brass hubs, one per area of work) that leans toward the cursor. "ENTREPRENEUR" rises in letter by letter. A "Working in …" ticker cycles through the six areas. The 6+ and 9+ figures count up. A logo marquee shows the ventures.
+- **About:** the paragraph lights up word by word as you scroll.
+- **Journey:** the fabric-hall image stays in place and zooms slowly. A progress line fills as you scroll, the active chapter lights up with a 01/02/03 counter, and each chapter lists its ventures.
+- **Work:** six colour-coded cards with a spotlight that follows the cursor, each linking to its companies.
+- **Ventures (new layout):** a deep-teal section. Filter by Manufacturing, Technology, Consumer, Sourcing, Investment or Parent; each filter shows its count. Rows show the logo, role, year and a short summary.
+- **Quote:** the city image moves with a light parallax and the quote blurs in word by word.
+- **Milestone (new visual):** an animated map draws the route from Hong Kong to London for CUPP, with a point travelling along it.
+- **Contact:** a slowly rotating light beam behind it, and the email button leans toward the cursor.
+- **Header:** a scroll-progress bar, and the current section is highlighted.
+- **Style:** colour comes from navy, teal and brass, with a separate colour for each sector. Corners are 6–12px.
 
-Then open http://localhost:5187
+## Accessibility
+- All motion is turned off under `prefers-reduced-motion`.
+- The hero canvas pauses when it is off screen.
+- Filters use `aria-pressed`, and the result count is announced to screen readers.
+- There is a skip link, and focus rings are visible.
 
-## What changed
+## Checked
+- `npm run build` passes.
+- Desktop (1440×900) and mobile (375×812) were checked section by section, including the mobile menu and the venture filters. There is no horizontal overflow.
 
-- **No photos of Ahmad.** All photographs were removed from the page and from `public/images`, including the quote portrait. The visuals are now a new **AA monogram** (two rising A strokes with a brass trend line), the white venture logos, charts and type.
-- **New look.** Deep navy hero and footer, a deep teal Thesis band and light paper sections, with brass and teal accents and six sector colours. Fraunces serif headings with Manrope body text. Corners are 6, 8 or 12px.
-- **The copy speaks to founders and co-investors.** Positioning: *"Capital that knows the factory floor."* Sections, in order:
-  1. **Hero.** Headline, two CTAs and a live panel: a chart of companies built or backed (2 → 9, 2022–26) and a focus-by-sector bar. A count-up strip shows 9 companies, 6 sectors, 4 markets and 50+ suppliers.
-  2. **For founders.** What he brings: a supply chain, operator hours, a route to market and patient capital.
-  3. **Thesis.** Six sectors as accessible tabs (arrow keys work). Each shows the thesis, what he looks for, the stage, the share of focus and the related companies.
-  4. **Portfolio.** His 9 real ventures, with logos or monogram tiles, role, year and sector. Filters: Founded, Built & run, Invested. Live brand sites open in a new tab.
-  5. **Track record.** An animated bar chart and a timeline, CUPP and London included.
-  6. **Process.** Four steps with timings, plus a terms strip (stage, role, markets, co-investors).
-  7. **Testimonials** (placeholders, see below).
-  8. **Notes.** Three insight cards, marked "Full note coming soon".
-  9. **Pitch CTA and footer**, with a short "what to include" list and a no-advice disclaimer.
-- **Motion.** A short GSAP intro: the headline rises line by line, the chart draws itself and the bars grow. Sections reveal on scroll and numbers count up. The old scroll lock during the intro is gone. Everything is switched off under `prefers-reduced-motion`.
-- **Housekeeping.** New favicon and apple-touch icon from the monogram, updated meta and OG tags, and the unused font packages removed. All copy is in `src/content/site.ts`.
-
-## Please check / decide before going live
-
-1. **Email is still blank.** Set `contact.email` in `src/content/site.ts`. Until then the pitch buttons just jump to the contact section.
-2. **The testimonials are invented examples**, attributed to roles only (no names). Replace them with real, approved quotes or delete the section (`<Testimonials />` in `src/App.tsx`).
-3. **"50+ factory & supplier relationships"** is an estimate. Confirm it with Ahmad.
-4. **The Process timings, terms and sector "share of focus" percentages** are plausible defaults. Confirm them with Ahmad.
-5. **The Notes are only titles and excerpts.** Keep them as "coming soon" or remove the section.
-6. Test on a real phone. In the preview the mobile menu, the filters (2×2 on phones) and the sector tabs (swipeable on phones) all worked.
-
-Verified: `npm run build` passes, and the page was checked at 1440px and 375px wide.
+## Still open
+- **Email:** `contact.email` in `src/content/site.ts` is blank, as it is on the live site. Until it is set, "Connect via Email" scrolls to the footer instead of opening a `mailto:` link.
+- **Not pushed:** pushing to `main` deploys to production on Vercel.
