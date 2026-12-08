@@ -14,7 +14,7 @@ export function SiteHeader() {
     let frame = 0;
 
     const update = () => {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > window.innerHeight * 0.82);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       document.documentElement.style.setProperty(
         "--scroll",

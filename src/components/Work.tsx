@@ -1,45 +1,50 @@
-import { useEffect, useId, useState } from "react";
-import { Building2, Cpu, Factory, Plane, ShoppingBag, TrendingUp, type LucideIcon } from "lucide-react";
-import { work, type WorkIcon } from "../content/site";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { work } from "../content/site";
 import { Reveal } from "./Reveal";
-import { prefersReducedMotion, useInView } from "./useInView";
-
-const icons: Record<WorkIcon, LucideIcon> = {
-  plane: Plane,
-  factory: Factory,
-  cpu: Cpu,
-  cart: ShoppingBag,
-  building: Building2,
-  trend: TrendingUp,
-};
-
-const CYCLE = 6000;
-
-/** Auto-advance only where the detail sits beside the list, so nothing jumps on phones. */
-const canCycle = () =>
-  !prefersReducedMotion() && typeof window !== "undefined" && window.matchMedia("(min-width: 961px)").matches;
+import { prefersReducedMotion } from "./useInView";
 
 /**
- * Six areas as a list. The open area's detail sits beside the list on wide
- * screens and under its row on narrow ones. It advances on its own until the
- * visitor picks one.
+ * Six areas as large rows. On a mouse, a photo of the hovered area follows the
+ * cursor with a little lag; on touch screens each row shows its photo inline.
  */
 export function Work() {
-  const [active, setActive] = useState(0);
-  const [auto, setAuto] = useState(true);
-  const [ref, inView] = useInView<HTMLDivElement>(0.3);
-  const base = useId();
+  const [hover, setHover] = useState<number | null>(null);
+  const list = useRef<HTMLOListElement>(null);
+  const float = useRef<HTMLDivElement>(null);
+  const target = useRef({ x: 0, y: 0 });
+  const pos = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
-    if (!auto || !inView || !canCycle()) return;
-    const id = window.setTimeout(() => setActive((n) => (n + 1) % work.items.length), CYCLE);
-    return () => window.clearTimeout(id);
-  }, [active, auto, inView]);
-
-  const running = auto && inView && canCycle();
+    const el = float.current;
+    const host = list.current;
+    if (!el || !host) return;
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!fine) return;
+    const still = prefersReducedMotion();
+    let frame = 0;
+    const loop = () => {
+      const k = still ? 1 : 0.14;
+      pos.current.x += (target.current.x - pos.current.x) * k;
+      pos.current.y += (target.current.y - pos.current.y) * k;
+      const vx = target.current.x - pos.current.x;
+      el.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0) rotate(${still ? 0 : Math.max(-8, Math.min(8, vx * 0.04))}deg)`;
+      frame = requestAnimationFrame(loop);
+    };
+    const onMove = (e: PointerEvent) => {
+      const r = host.getBoundingClientRect();
+      target.current = { x: e.clientX - r.left, y: e.clientY - r.top };
+    };
+    host.addEventListener("pointermove", onMove);
+    frame = requestAnimationFrame(loop);
+    return () => {
+      cancelAnimationFrame(frame);
+      host.removeEventListener("pointermove", onMove);
+    };
+  }, []);
 
   return (
-    <section className="section work dark" id="work" aria-labelledby="work-heading">
+    <section className="section work" id="work" aria-labelledby="work-heading">
       <div className="shell">
         <Reveal className="head">
           <div>
@@ -49,55 +54,33 @@ export function Work() {
           <p className="head-line">{work.line}</p>
         </Reveal>
 
-        <div ref={ref} className="work-list" onPointerEnter={() => setAuto(false)}>
-          {work.items.map((item, i) => {
-            const Icon = icons[item.icon];
-            const open = i === active;
-            const panelId = `${base}-p${i}`;
-            return (
-              <div key={item.label} className={`work-item${open ? " is-open" : ""}`}>
-                <h3>
-                  <button
-                    type="button"
-                    aria-expanded={open}
-                    aria-controls={panelId}
-                    onClick={() => {
-                      setAuto(false);
-                      setActive(i);
-                    }}
-                  >
-                    <span className="num">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="work-name">{item.label}</span>
-                    <span className={`work-timer${open && running ? " run" : ""}`} aria-hidden="true" />
-                  </button>
-                </h3>
-                <div id={panelId} className="work-panel" hidden={!open}>
-                  <span className="work-icon">
-                    <Icon size={26} strokeWidth={1.4} aria-hidden="true" />
-                  </span>
-                  <p className="work-big" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <p className="work-text">{item.text}</p>
-                  {item.links.length > 0 ? (
-                    <div className="work-through">
-                      <p className="label">Through</p>
-                      <ul>
-                        {item.links.map((l) => (
-                          <li key={l}>{l}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ) : (
-                    <div className="work-through">
-                      <p className="label">Held personally</p>
-                    </div>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <ol
+          ref={list}
+          className={`wk-list${hover !== null ? " has-hover" : ""}`}
+          onPointerLeave={() => setHover(null)}
+        >
+          {work.items.map((item, i) => (
+            <li
+              key={item.label}
+              className={`wk-row${hover === i ? " is-on" : ""}`}
+              onPointerEnter={() => setHover(i)}
+            >
+              <img className="wk-thumb" src={item.image} alt="" loading="lazy" />
+              <span className="num">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="wk-name">{item.label}</h3>
+              <p className="wk-text">{item.text}</p>
+              <p className="wk-through">
+                {item.links.length > 0 ? item.links.join(" · ") : "Personal holdings"}
+              </p>
+              <ArrowUpRight className="wk-arrow" size={22} strokeWidth={1.5} aria-hidden="true" />
+            </li>
+          ))}
+          <div ref={float} className={`wk-float${hover !== null ? " is-on" : ""}`} aria-hidden="true">
+            {work.items.map((item, i) => (
+              <img key={item.label} src={item.image} alt="" loading="lazy" className={hover === i ? "is-on" : undefined} />
+            ))}
+          </div>
+        </ol>
       </div>
     </section>
   );

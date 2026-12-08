@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownRight, ArrowRight } from "lucide-react";
-import { contact, hero, metrics, person, ventures } from "../content/site";
-import { CountUp } from "./CountUp";
+import { ArrowDown, ArrowRight } from "lucide-react";
+import { contact, hero, person } from "../content/site";
 import { prefersReducedMotion, useScrollVar } from "./useInView";
 
-/** "Working in …" cycles through the areas of work. */
+/** "Working in …" cycles through the areas of work with a progress line. */
 function AreaTicker() {
   const [i, setI] = useState(0);
   useEffect(() => {
     if (prefersReducedMotion()) return;
-    const id = window.setInterval(() => setI((n) => (n + 1) % hero.areas.length), 2600);
+    const id = window.setInterval(() => setI((n) => (n + 1) % hero.areas.length), 2800);
     return () => window.clearInterval(id);
   }, []);
   return (
@@ -20,95 +19,50 @@ function AreaTicker() {
           {hero.areas[i]}
         </span>
       </span>
+      <span key={`bar-${i}`} className="ticker-bar" aria-hidden="true" />
       <span className="sr-only">{hero.areas.join(", ")}</span>
     </p>
   );
 }
 
-const logos = ventures.items.filter((v) => v.logo);
-
 export function Hero() {
-  const media = useRef<HTMLDivElement>(null);
-  useScrollVar(media);
+  const ref = useRef<HTMLElement>(null);
+  useScrollVar(ref);
   const href = contact.email ? `mailto:${contact.email}` : "#connect";
 
   return (
-    <section className="hero" aria-labelledby="hero-heading">
-      <div className="shell hero-top">
-        <div className="hero-title">
-          <p className="label hero-kicker">
-            <span>{hero.focus}</span>
-            <span className="kicker-rule" aria-hidden="true" />
-            <span>{hero.goal}</span>
-          </p>
-          <h1 id="hero-heading" aria-label={`${person.fullName}, ${hero.heading}`}>
-            <span className="line">
-              <span>{person.fullName}</span>
-            </span>
-            <span className="line">
-              <em>{hero.heading}</em>
-            </span>
-          </h1>
-        </div>
-        <div className="hero-aside">
+    <section className="hero" ref={ref} aria-labelledby="hero-heading">
+      <div className="hero-bg" aria-hidden="true">
+        <img src={hero.image.src} alt="" width={hero.image.width} height={hero.image.height} fetchPriority="high" />
+      </div>
+
+      <div className="shell hero-content">
+        <p className="hero-kicker">
+          <span className="line">
+            <span>{hero.heading} · Hong Kong</span>
+          </span>
+        </p>
+        <h1 id="hero-heading">
+          <span className="line">
+            <span>{person.fullName}</span>
+          </span>
+        </h1>
+        <div className="hero-sub">
           <p>{hero.line}</p>
-          <div className="hero-actions">
-            <a className="btn btn-primary" href={href}>
-              {hero.cta}
-              <ArrowRight size={18} aria-hidden="true" />
-            </a>
-            <a className="link-arrow" href="#ventures">
-              View ventures
-              <ArrowDownRight size={18} aria-hidden="true" />
-            </a>
-          </div>
+          <a className="btn btn-light" href={href}>
+            {hero.cta}
+            <ArrowRight size={18} aria-hidden="true" />
+          </a>
         </div>
       </div>
 
-      <div className="shell">
-        <div className="hero-media" ref={media}>
-          <img src="/images/quote-business.jpg" alt="" width={1280} height={720} />
-          <div className="hero-card">
-            <AreaTicker />
-            <dl className="hero-stats">
-              {metrics.map((m) => (
-                <div key={m.label}>
-                  <dt>{m.label}</dt>
-                  <dd>
-                    <CountUp value={m.value} />
-                    {m.suffix}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
-
-        <ol className="hero-areas">
-          {hero.areas.map((area, i) => (
-            <li key={area}>
-              <a href="#work">
-                <span className="num">{String(i + 1).padStart(2, "0")}</span>
-                {area}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      <div className="logo-strip" aria-label="Companies">
-        <div className="shell logo-row">
-          <p className="label">Companies</p>
-          <div className="marquee">
-            <ul className="marquee-track">
-              {[...logos, ...logos].map((v, i) => (
-                <li key={`${v.name}-${i}`} aria-hidden={i >= logos.length ? true : undefined}>
-                  <img src={v.logo} alt={i < logos.length ? v.name : ""} loading="lazy" />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+      <div className="shell hero-bar">
+        <a href="#about" className="scroll-cue">
+          <ArrowDown size={15} aria-hidden="true" />
+          Scroll
+        </a>
+        <AreaTicker />
+        <p className="hero-place">Hong Kong · 22.28° N, 114.16° E</p>
       </div>
     </section>
   );

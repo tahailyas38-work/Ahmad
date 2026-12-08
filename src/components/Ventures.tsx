@@ -1,5 +1,6 @@
-import { useId, useMemo, useState } from "react";
-import { ArrowUpRight, Plus } from "lucide-react";
+import type { PointerEvent } from "react";
+import { useMemo, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { ventures, type VentureGroup } from "../content/site";
 import { Reveal } from "./Reveal";
 
@@ -15,10 +16,15 @@ function initials(name: string) {
     .join("");
 }
 
+/** The card's glow follows the pointer. */
+function spot(e: PointerEvent<HTMLElement>) {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+}
+
 export function Ventures() {
   const [filter, setFilter] = useState<Filter>("All");
-  const [open, setOpen] = useState<string | null>(null);
-  const base = useId();
 
   const counts = useMemo(() => {
     const c = new Map<Filter, number>([["All", ventures.items.length]]);
@@ -26,86 +32,79 @@ export function Ventures() {
     return c;
   }, []);
   const filters: Filter[] = ["All", ...order.filter((g) => counts.has(g))];
-  const rows = ventures.items.filter((v) => filter === "All" || v.group === filter);
+  const sectors = counts.size - 1;
 
   return (
-    <section className="section ventures" id="ventures" aria-labelledby="ventures-heading">
+    <section className="section ventures dark" id="ventures" aria-labelledby="ventures-heading">
       <div className="shell">
         <Reveal className="head">
           <div>
-            <p className="label">04 — Ventures</p>
+            <p className="label">04 — Companies</p>
             <h2 id="ventures-heading">{ventures.heading}</h2>
           </div>
-          <p className="head-line">{ventures.line}</p>
+          <div className="v-summary">
+            <p className="head-line">{ventures.line}</p>
+            <dl>
+              <div>
+                <dt>Companies</dt>
+                <dd>{ventures.items.length}</dd>
+              </div>
+              <div>
+                <dt>Sectors</dt>
+                <dd>{sectors}</dd>
+              </div>
+              <div>
+                <dt>Since</dt>
+                <dd>2022</dd>
+              </div>
+            </dl>
+          </div>
         </Reveal>
 
-        <div className="filters" role="group" aria-label="Filter by sector">
+        <div className="seg" role="group" aria-label="Filter by sector">
           {filters.map((f) => (
-            <button
-              key={f}
-              type="button"
-              aria-pressed={filter === f}
-              onClick={() => {
-                setFilter(f);
-                setOpen(null);
-              }}
-            >
+            <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>
               {f}
               <span className="count-tag">{counts.get(f)}</span>
             </button>
           ))}
         </div>
         <p className="sr-only" aria-live="polite">
-          Showing {rows.length} {rows.length === 1 ? "company" : "companies"}
+          Showing {filter === "All" ? ventures.items.length : counts.get(filter)} companies
         </p>
 
-        <div className="v-table" role="list">
-          <div className="v-row v-headrow" aria-hidden="true">
-            <span>Company</span>
-            <span>Sector</span>
-            <span>Role</span>
-            <span>Since</span>
-            <span />
-          </div>
-          {rows.map((v, i) => {
-            const isOpen = open === v.name;
-            const id = `${base}-${i}`;
+        <ul className="co-grid">
+          {ventures.items.map((v) => {
+            const shown = filter === "All" || v.group === filter;
+            const Tag = v.href ? "a" : "div";
             return (
-              <div key={v.name} role="listitem" className={`v-item${isOpen ? " is-open" : ""}`} style={{ animationDelay: `${i * 45}ms` }}>
-                <button
-                  type="button"
-                  className="v-row"
-                  aria-expanded={isOpen}
-                  aria-controls={id}
-                  onClick={() => setOpen(isOpen ? null : v.name)}
+              <li key={v.name} className={shown ? undefined : "is-out"} hidden={!shown}>
+                <Tag
+                  className="co"
+                  onPointerMove={spot}
+                  {...(v.href ? { href: v.href, target: "_blank", rel: "noreferrer" } : {})}
                 >
-                  <span className="v-company">
-                    <span className="v-logo">
-                      {v.logo ? <img src={v.logo} alt="" loading="lazy" /> : <span>{initials(v.name)}</span>}
-                    </span>
-                    <span className="v-name">{v.name}</span>
-                  </span>
-                  <span className="v-cell" data-k="Sector">{v.group}</span>
-                  <span className="v-cell" data-k="Role">{v.role}</span>
-                  <span className="v-cell" data-k="Since">{v.year}</span>
-                  <span className="v-toggle" aria-hidden="true">
-                    <Plus size={18} />
-                  </span>
-                </button>
-                <div id={id} className="v-detail" hidden={!isOpen}>
-                  <p>{v.summary}</p>
+                  <div className="co-logo">
+                    {v.logo ? <img src={v.logo} alt="" loading="lazy" /> : <span>{initials(v.name)}</span>}
+                    <span className="co-sector">{v.group}</span>
+                    <span className="co-year">{v.year}</span>
+                  </div>
+                  <div className="co-body">
+                    <h3>{v.name}</h3>
+                    <p className="co-role">{v.role}</p>
+                    <p className="co-summary">{v.summary}</p>
+                  </div>
                   {v.href ? (
-                    <a className="link-arrow" href={v.href} target="_blank" rel="noreferrer">
-                      Visit website
-                      <ArrowUpRight size={16} aria-hidden="true" />
+                    <p className="co-foot">
+                      Visit website <ArrowUpRight size={16} aria-hidden="true" />
                       <span className="sr-only">(opens in a new tab)</span>
-                    </a>
+                    </p>
                   ) : null}
-                </div>
-              </div>
+                </Tag>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );

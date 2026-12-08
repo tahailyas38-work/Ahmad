@@ -1,48 +1,64 @@
-# Ahmad Amir site: corporate redesign review
+# Ahmad Amir site: third pass review
 
 Run it with `npm run dev -- --port 5187`, then open http://localhost:5187.
+To see the splash again, clear `aa-splash-seen` in session storage or open a new tab.
 
 ## Direction
-- I looked at KKR, General Atlantic, Blackstone and Sequoia. They share:
-  - warm white or paper backgrounds with one dark ink;
-  - large light serif headlines;
-  - hairline rules instead of boxes;
-  - a band of key figures;
-  - portfolio tables;
-  - restrained, purposeful motion.
-- **Colour:** paper (#f5f4f0), white, ink (#0e1116) and one deep navy (#0f1e30) for the dark bands. There are no sector colours, no gold and no gradients. Photos are partly desaturated, and logos are greyscale until hovered.
-- **Type:** Fraunces Light for headlines and Manrope for text. Small uppercase labels number the sections (01 — About, 02 — Journey, …).
-- **Corners:** 6–8px.
+- I looked at investor sites such as Temasek and Mubadala. Both open on a full-screen city photo with only a few words and one action. Their colours are calm and their photos are large.
+- The palette stays the same: paper, white, ink and one deep navy. Colour comes only from photos and company logos.
 
-## Sections
-The live content and order are kept. Every section has a new layout and new interaction.
+## Section by section
 
-| Section | Structure | Interaction |
+| Section | Before | Now |
 | --- | --- | --- |
-| Hero | Name and an italic "Entrepreneur" line, intro text with a call to action, a wide city image with a white fact card, a six-column index of areas, and a greyscale company strip | Line-by-line headline intro, the image opens out, a "Working in …" ticker, count-ups and a slow logo marquee |
-| About | A two-column editorial layout: the heading on the left, a large serif statement on the right, then a four-cell fact sheet | The statement darkens word by word as you scroll |
-| Journey | A full-width fabric-hall image above a horizontal timeline: 2022, 2025, 2024–2026 | The image moves slowly as you scroll, the timeline line draws in and each chapter node fills; on mobile the timeline turns vertical |
-| Work (navy) | The six areas as a list, with a detail panel beside it: icon, statement and "Through …" companies | Click an area to open it. On desktop the list also advances on its own with a progress line until the visitor picks one. On mobile it is a plain accordion |
-| Ventures | A portfolio table with Company, Sector, Role and Since columns, plus underline filters with counts | Filter by sector; click a row to see the summary and a website link; logos gain their colour on hover |
-| Quote | A navy band with the city photo faint behind it and a large italic serif quote | Slight movement on scroll; the words fade in |
-| Recognition | The heading stays in place on the left; on the right, a navy route map above three numbered steps | The Hong Kong to London arc draws in, with pulsing city rings and a point travelling along the route |
-| **Reach (new)** | "Where the Work Happens": Hong Kong, London, China, Japan and Pakistan, with what happens in each | Live local time in each place, with a ticking colon and the part of the day |
-| Contact (navy) | A large "Let's Connect", the call to action, then a four-column footer (sections, ventures with links, areas) and a "Back to top" link | Underline and arrow hover states |
+| **Splash (new)** | — | A navy screen. The AA mark draws itself, "Ahmad Amir" rises and a counter runs to 100. Then the screen lifts away into the hero. It lasts about 2 seconds and shows once per session. Click or any key skips it. It never shows under reduced motion. |
+| **Hero** | Heading, text, two CTAs, an image with a card, an index and a logo strip | One full-screen photo of Hong Kong at dusk with "Entrepreneur · Hong Kong", the name, one line and one CTA. A thin bar holds "Scroll", the "Working in …" ticker and the Hong Kong coordinates. The header sits over the photo in white and turns solid after the hero. |
+| About | — | Unchanged, as asked. |
+| **Journey** | One unrelated image above a timeline | A sticky photo on the left changes with each chapter: factory floor (2022), Hong Kong street (2025), port containers (2024–2026). It shows the year, a 01/03 counter and a progress line. On mobile each chapter has its own photo. |
+| **Work** | List with a panel on the right | Six large rows. On hover, a photo for that area follows the cursor and the other rows dim. On touch screens each row shows its photo. |
+| **Companies** | Table with expanding rows | A navy grid of company cards with the **current logos**. Each card shows sector, year, name, role and a short summary, and links straight to the website where there is one. Cards have a pointer-following glow and sector filters with counts. A summary shows 9 companies, 6 sectors and the year 2022. |
+| **Quote** | A plain band | A full-screen section that stays in place while you scroll. The words light up one by one over a photo of towers seen from below. |
+| **CUPP** | Drawn map | Tower Bridge photo with the Hong Kong → London route drawn over it, pulsing city markers and a moving point, then the three steps. |
+| Where the work happens | — | Kept, with live local clocks. |
+| **Contact** | A big heading | A slow "Let's Connect →" marquee that links to the contact. It pauses on hover. A short line and CTA, then the same footer. |
+
+## Logos
+- These now come from the brand skill folders:
+  - AJ Sourcing: the new gold wordmark.
+  - Pause It: the new wordmark.
+  - Protect It: SVG.
+  - Phantom Imports: new; it had no logo before.
+- The old `protect-it.png` was removed.
+
+## Photos (Unsplash, free licence)
+No photos of Ahmad are used. All files are in `public/images/`:
+- **Hero:** `hero-hong-kong.jpg`, Unsplash photo-1602815403836-3dfe6062212c.
+- **Journey:**
+  - `journey-factory.jpg`: photo-1741176505800-caaa3a52631a.
+  - `journey-hong-kong-street.jpg`: photo-1558980972-00fda2a8772e.
+  - `journey-port.jpg`: photo-1494412651409-8963ce7935a7.
+- **Work:**
+  - `work-sourcing.jpg`: photo-1494412685616-a5d310fbb07d.
+  - `work-manufacturing.jpg`: photo-1673201229733-69d19c5c4a87.
+  - `work-technology.jpg`: photo-1631375937044-6dd5beac01d2.
+  - `work-consumer.jpg`: photo-1757800946096-b3f14edd6809.
+  - `work-real-estate.jpg`: photo-1443527394413-4b820fd08dde.
+  - `work-markets.jpg`: photo-1651341050677-24dba59ce0fd.
+- **Quote:** `quote-towers.jpg`, photo-1449157291145-7efd050a4d0e.
+- **CUPP:** `london-tower-bridge.jpg`, photo-1520967824495-b529aeba26df.
 
 ## Accessibility
-- All motion stops under `prefers-reduced-motion`; Work then does not advance on its own.
-- Expandable rows and panels use `aria-expanded` and the `hidden` attribute. Filters use `aria-pressed`, and the result count is announced to screen readers.
-- There is a skip link, and focus rings are visible on light and dark backgrounds.
-
-## No photos of Ahmad
-The only photos are the city (hero and quote) and the fabric hall (journey). The AA monogram is used where a portrait would go.
+- **Splash:** hidden from screen readers, skippable, and off under reduced motion.
+- **Hero ticker:** has a screen-reader list of all six areas.
+- **Reduced motion:** the quote stops being sticky, the marquee stops and the cursor photo stays still.
+- **Company cards:** real links that open in a new tab, with a screen-reader note.
 
 ## Checked
 - `tsc` and `npm run build` pass.
-- Desktop (1440×900) and mobile (375×812) were checked section by section. There is no horizontal overflow.
-- The Work tabs, venture filters and row expansion all work.
+- Desktop (1440×900) and mobile (375×812) were checked section by section, with no horizontal overflow.
+- **Not proven:** the hover photo in Work. The preview pane was hidden and throttles animation, so I could not see it move. Please hover over the Work rows in a real browser.
 
 ## Still open
-- **Email:** `contact.email` in `src/content/site.ts` is blank, so "Connect via Email" scrolls to the footer.
-- **Copy:** two lines are mine and not on the live site: "From the factory floor outward" (journey caption) and the "Where the Work Happens" notes, which only restate facts already on the site. Edit or remove them in `src/content/site.ts` and `Journey.tsx`.
+- **Email:** `contact.email` is blank, so the CTAs scroll to the footer.
+- **Taha Madni site:** it still uses the old AJ Sourcing and Pause It logos. That is the `creatives_pool` site, which is not part of this change.
 - **Not pushed:** pushing to `main` deploys to production.

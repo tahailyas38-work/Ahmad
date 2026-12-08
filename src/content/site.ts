@@ -1,8 +1,8 @@
 /**
  * All public copy lives here. The words match the live site (ahmadamir.co).
  *
- * No photographs of Ahmad are used. The only photos are the fabric hall
- * (journey) and the city at dusk (quote); everything else is drawn in code.
+ * No photographs of Ahmad are used. All photos are free Unsplash stock
+ * (cities, factory, port, markets); see REVIEW.md for the sources.
  *
  * Email stays blank until the real address is known.
  */
@@ -34,6 +34,8 @@ export const hero = {
   heading: "Entrepreneur",
   line: "I work across sourcing, manufacturing, technology, consumer brands, real estate investments, and stocks and commodities.",
   cta: "Connect via Email",
+  /** Hong Kong at dusk. Unsplash photo 1602815403836. */
+  image: { src: "/images/hero-hong-kong.jpg", alt: "", width: 2200, height: 1468 },
   /** Cycled under the heading. */
   areas: [
     "Sourcing",
@@ -67,13 +69,6 @@ export const about = {
 export const journey = {
   heading: "My Journey",
   line: "From manufacturing and sourcing, through Van‑ber, into new brands.",
-  image: {
-    src: "/images/journey.jpg",
-    alt: "",
-    width: 864,
-    height: 1152,
-    position: "center",
-  } satisfies Photo,
   chapters: [
     {
       index: "1",
@@ -81,6 +76,7 @@ export const journey = {
       text: "Started in garments manufacturing and apparel sourcing.",
       years: "2022",
       ventures: ["AFJA Trading", "F&A Sourcing"],
+      image: { src: "/images/journey-factory.jpg", alt: "A garment factory floor.", width: 1400, height: 933 } satisfies Photo,
     },
     {
       index: "2",
@@ -88,6 +84,7 @@ export const journey = {
       text: "Expanded into technology with Van‑ber in Hong Kong.",
       years: "2025",
       ventures: ["Van‑ber"],
+      image: { src: "/images/journey-hong-kong-street.jpg", alt: "A Hong Kong street at night.", width: 1400, height: 933 } satisfies Photo,
     },
     {
       index: "3",
@@ -95,6 +92,7 @@ export const journey = {
       text: "Expanded into sourcing, consumer brands, and investments.",
       years: "2024 – 2026",
       ventures: ["Phantom Imports", "AJ Sourcing", "The Bare Edit", "Protect It", "Pause It"],
+      image: { src: "/images/journey-port.jpg", alt: "Shipping containers at a port, from above.", width: 1400, height: 933 } satisfies Photo,
     },
   ],
 };
@@ -108,36 +106,42 @@ export const work = {
     {
       icon: "plane" as WorkIcon,
       label: "Sourcing",
+      image: "/images/work-sourcing.jpg",
       text: "I source products from China to anywhere in the world through AJ Sourcing Limited.",
       links: ["AJ Sourcing"],
     },
     {
       icon: "factory" as WorkIcon,
       label: "Manufacturing",
+      image: "/images/work-manufacturing.jpg",
       text: "I manufacture garments through AFJA Trading Limited and F&A Sourcing Limited.",
       links: ["AFJA Trading", "F&A Sourcing"],
     },
     {
       icon: "cpu" as WorkIcon,
       label: "Technology",
+      image: "/images/work-technology.jpg",
       text: "I developed Van‑ber around a transportation gap in Hong Kong.",
       links: ["Van‑ber"],
     },
     {
       icon: "cart" as WorkIcon,
       label: "Consumer brands",
+      image: "/images/work-consumer.jpg",
       text: "I direct The Bare Edit, Protect It, and Pause It.",
       links: ["The Bare Edit", "Protect It", "Pause It"],
     },
     {
       icon: "building" as WorkIcon,
       label: "Real estate investments",
+      image: "/images/work-real-estate.jpg",
       text: "I am active in real estate investments.",
       links: [],
     },
     {
       icon: "trend" as WorkIcon,
       label: "Stocks & commodities",
+      image: "/images/work-markets.jpg",
       text: "I am active in stocks and commodities.",
       links: [],
     },
@@ -197,6 +201,7 @@ export const ventures = {
       year: "2024",
       group: "Investment",
       summary: "Imports cars from Japan and sells them in Pakistan.",
+      logo: "/logos/phantom-imports.svg",
     },
     {
       name: "IT Traders Pakistan",
@@ -229,7 +234,7 @@ export const ventures = {
       group: "Consumer",
       summary: "A car accessories brand.",
       href: "https://www.protectit.pk/",
-      logo: "/logos/protect-it.png",
+      logo: "/logos/protect-it.svg",
     },
     {
       name: "Pause It",
@@ -248,16 +253,17 @@ export const quotes = {
   role: "Entrepreneur",
   line: "I like exploring new opportunities and building things from the ground up.",
   image: {
-    src: "/images/quote-business.jpg",
+    src: "/images/quote-towers.jpg",
     alt: "",
-    width: 1280,
-    height: 720,
+    width: 2000,
+    height: 1333,
     position: "center",
   } satisfies Photo,
 };
 
 export const milestones = {
   heading: "CUPP Milestone",
+  image: { src: "/images/london-tower-bridge.jpg", alt: "Tower Bridge in London at dusk.", width: 1600, height: 1067 } satisfies Photo,
   line: "I was selected through the Cyberport University Partnership Programme (CUPP) to attend the London bootcamp and present Van‑ber to investors and industry professionals.",
   highlights: [
     {
