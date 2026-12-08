@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { navigation, person } from "../content/site";
+import { Monogram } from "./Monogram";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -13,11 +14,7 @@ export function SiteHeader() {
     let frame = 0;
 
     const update = () => {
-      setScrolled(() => {
-        const hero = document.querySelector(".hero");
-        if (!hero) return window.scrollY > 0;
-        return hero.getBoundingClientRect().bottom <= 0;
-      });
+      setScrolled(window.scrollY > 24);
       const line = window.scrollY + Math.round(window.innerHeight * 0.4);
       let active = "";
       const items = [...navigation.map((item) => item.id), "connect"];
@@ -107,8 +104,12 @@ export function SiteHeader() {
       id="top"
     >
       <nav className="nav-bar" aria-label="Primary">
-        <a className="brand" href="#top">
-          {person.fullName}
+        <a className="brand" href="#top" aria-label={`${person.fullName}, back to top`}>
+          <Monogram size={34} />
+          <span className="brand-text">
+            {person.fullName}
+            <small>{person.role}</small>
+          </span>
         </a>
         <div className="nav-end">
           <div className="nav-links">
@@ -127,7 +128,7 @@ export function SiteHeader() {
             href="#connect"
             aria-current={current === "connect" ? "true" : undefined}
           >
-            Connect via Email
+            Pitch your company
           </a>
         </div>
         <button
@@ -159,7 +160,7 @@ export function SiteHeader() {
           </a>
         ))}
         <a className="nav-cta" href="#connect" onClick={close}>
-          Connect via Email
+          Pitch your company
         </a>
       </div>
     </header>

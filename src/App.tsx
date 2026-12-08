@@ -1,107 +1,43 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { About } from "./components/About";
+import { Approach } from "./components/Approach";
 import { Contact } from "./components/Contact";
 import { Hero } from "./components/Hero";
-import { Journey } from "./components/Journey";
-import { Milestones } from "./components/Milestones";
-import { Quotes } from "./components/Quotes";
+import { Portfolio } from "./components/Portfolio";
+import { Record } from "./components/Record";
 import { SiteHeader } from "./components/SiteHeader";
-import { Ventures } from "./components/Ventures";
-import { Work } from "./components/Work";
+import { Thesis } from "./components/Thesis";
+import { Value } from "./components/Value";
+import { Insights, Testimonials } from "./components/Voices";
+import { prefersReducedMotion } from "./components/useInView";
 
 gsap.registerPlugin(useGSAP);
-
-function prefersReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-function isDeepLink() {
-  const hash = window.location.hash;
-  return Boolean(hash && hash !== "#" && hash !== "#top");
-}
-
-function blockScroll(event: Event) {
-  event.preventDefault();
-}
-
-function blockScrollKeys(event: KeyboardEvent) {
-  const keys = [" ", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"];
-  if (keys.includes(event.key)) event.preventDefault();
-}
-
-function lockScroll() {
-  window.addEventListener("wheel", blockScroll, { passive: false });
-  window.addEventListener("touchmove", blockScroll, { passive: false });
-  window.addEventListener("keydown", blockScrollKeys);
-}
-
-function unlockScroll() {
-  window.removeEventListener("wheel", blockScroll);
-  window.removeEventListener("touchmove", blockScroll);
-  window.removeEventListener("keydown", blockScrollKeys);
-  document.documentElement.classList.remove("intro-lock");
-}
 
 export default function App() {
   const root = useRef<HTMLDivElement>(null);
 
+  // Short, non-blocking intro. The page can be scrolled from the first frame.
   useGSAP(
-    (_context, contextSafe) => {
-      const safe = contextSafe ?? ((fn: () => void) => fn);
-      if (prefersReducedMotion() || isDeepLink()) {
-        document.documentElement.classList.remove("intro-lock");
-        return;
+    () => {
+      if (prefersReducedMotion()) return;
+      const q = gsap.utils.selector(root);
+      const line = root.current?.querySelector(".hero-line-path");
+
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from(q(".site-header"), { y: -24, opacity: 0, duration: 0.6 }, 0)
+        .from(q(".hero-eyebrow"), { y: 14, opacity: 0, duration: 0.5 }, 0.1)
+        .from(q(".hero h1 .line"), { yPercent: 110, duration: 0.9, stagger: 0.1, ease: "power4.out" }, 0.15)
+        .from(q(".hero-line, .hero-actions"), { y: 18, opacity: 0, duration: 0.6, stagger: 0.08 }, 0.45)
+        .from(q(".hero-panel"), { y: 28, opacity: 0, scale: 0.98, duration: 0.9 }, 0.3)
+        .from(q(".hero-area"), { opacity: 0, duration: 0.8 }, 0.9)
+        .from(q(".hero-chart .dot"), { scale: 0, transformOrigin: "50% 50%", duration: 0.35, stagger: 0.08 }, 0.85)
+        .from(q(".hero-panel .alloc-seg"), { scaleX: 0, transformOrigin: "0 50%", duration: 0.6, stagger: 0.05 }, 0.8)
+        .from(q(".proof li"), { y: 16, opacity: 0, duration: 0.5, stagger: 0.07 }, 0.7);
+
+      if (line) {
+        tl.fromTo(line, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" }, 0.6);
       }
-
-      document.documentElement.classList.add("intro-lock");
-      lockScroll();
-
-      const header = root.current?.querySelector(".site-header");
-      const photo = root.current?.querySelector(".hero-bg");
-      const title = root.current?.querySelector(".hero-title h1");
-      const kicker = root.current?.querySelectorAll(".hero-focus, .hero-goal");
-      const lower = root.current?.querySelectorAll(".hero-stats, .hero-aside");
-
-      if (!header || !photo || !title || !kicker?.length || !lower?.length) {
-        unlockScroll();
-        return;
-      }
-
-      gsap.set(photo, { scale: 1.12, opacity: 0 });
-      gsap.set(title, { y: 36, opacity: 0 });
-      gsap.set(kicker, { y: 22, opacity: 0 });
-      gsap.set(lower, { y: 22, opacity: 0 });
-      gsap.set(header, { yPercent: -100, opacity: 0 });
-
-      const play = safe(() => {
-        gsap
-          .timeline({
-            defaults: { ease: "power3.out" },
-            onComplete: () => {
-              gsap.set(header, { clearProps: "transform" });
-              unlockScroll();
-            },
-          })
-          .to(photo, { opacity: 1, scale: 1, duration: 1.15, ease: "power2.out" })
-          .to(title, { opacity: 1, y: 0, duration: 0.75 }, "-=0.4")
-          .to(kicker, { opacity: 1, y: 0, duration: 0.55, stagger: 0.08 }, "-=0.28")
-          .to(lower, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08 }, "-=0.18")
-          .to(header, { yPercent: 0, opacity: 1, duration: 0.65, ease: "power3.out" }, "-=0.12");
-      });
-
-      if (photo instanceof HTMLImageElement && !photo.complete) {
-        photo.addEventListener("load", play, { once: true });
-        photo.addEventListener("error", play, { once: true });
-        return () => {
-          photo.removeEventListener("load", play);
-          photo.removeEventListener("error", play);
-        };
-      }
-
-      play();
-      return undefined;
     },
     { scope: root },
   );
@@ -114,12 +50,13 @@ export default function App() {
       <SiteHeader />
       <main id="content">
         <Hero />
-        <About />
-        <Journey />
-        <Work />
-        <Ventures />
-        <Quotes />
-        <Milestones />
+        <Value />
+        <Thesis />
+        <Portfolio />
+        <Record />
+        <Approach />
+        <Testimonials />
+        <Insights />
       </main>
       <Contact />
     </div>

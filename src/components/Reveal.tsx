@@ -1,44 +1,41 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { ElementType, ReactNode } from "react";
+import { useInView } from "./useInView";
 
 type Props = {
   children: ReactNode;
   className?: string;
+  as?: ElementType;
 };
 
-export function Reveal({ children, className }: Props) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !("IntersectionObserver" in window)) {
-      setShown(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        setShown(true);
-        observer.disconnect();
-      },
-      { threshold: 0.16, rootMargin: "0px 0px -8% 0px" },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  const classes = ["reveal", shown ? "is-in" : "", className]
-    .filter(Boolean)
-    .join(" ");
-
+/** Fades and lifts its children (staggered via --i) when scrolled into view. */
+export function Reveal({ children, className, as: Tag = "div" }: Props) {
+  const [ref, shown] = useInView<HTMLDivElement>(0.12);
+  const classes = ["reveal", shown ? "is-in" : "", className].filter(Boolean).join(" ");
   return (
-    <div ref={ref} className={classes}>
+    <Tag ref={ref} className={classes}>
       {children}
-    </div>
+    </Tag>
+  );
+}
+
+export function SectionHead({
+  id,
+  kicker,
+  heading,
+  line,
+  tone,
+}: {
+  id: string;
+  kicker: string;
+  heading: string;
+  line?: string;
+  tone?: "light";
+}) {
+  return (
+    <Reveal className={["section-head", tone === "light" ? "on-dark" : ""].join(" ")}>
+      <p className="kicker">{kicker}</p>
+      <h2 id={id}>{heading}</h2>
+      {line ? <p className="section-line">{line}</p> : null}
+    </Reveal>
   );
 }
