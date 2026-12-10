@@ -1,308 +1,150 @@
 /**
- * All public copy lives here. The words match the live site (ahmadamir.co).
+ * All public copy lives here.
  *
  * No photographs of Ahmad are used. All photos are free Unsplash stock
- * (cities, factory, port, markets); see REVIEW.md for the sources.
+ * (cities, factory, port, markets).
  *
- * Email stays blank until the real address is known.
+ * `email` and `linkedin` stay blank until the real ones are known. While they
+ * are blank, email buttons point to the contact section and LinkedIn links are hidden.
  */
 
-export type Photo = {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-  position?: string;
+const img = (name: string) => `/images/${name}.jpg`;
+
+export const links = {
+  email: "",
+  linkedin: "",
 };
 
-export const person = {
-  fullName: "Ahmad Amir",
-  role: "Entrepreneur",
-};
+export const emailHref = links.email ? `mailto:${links.email}` : "#contact";
 
-export const navigation = [
-  { id: "about", label: "About" },
-  { id: "journey", label: "Journey" },
-  { id: "work", label: "Work" },
-  { id: "ventures", label: "Ventures" },
-  { id: "milestones", label: "Recognition" },
-] as const;
+export const nav = [
+  { label: "Ventures", href: "#ventures" },
+  { label: "How I work", href: "#how" },
+  { label: "Journey", href: "#journey" },
+];
 
 export const hero = {
-  focus: "Focus",
-  goal: "Goal",
-  heading: "Entrepreneur",
-  line: "I work across sourcing, manufacturing, technology, consumer brands, real estate investments, and stocks and commodities.",
-  cta: "Connect via Email",
-  /** Hong Kong at dusk. Unsplash photo 1602815403836. */
-  image: { src: "/images/hero-hong-kong.jpg", alt: "", width: 2200, height: 1468 },
-  /** Cycled under the heading. */
-  areas: [
-    "Sourcing",
-    "Manufacturing",
-    "Technology",
-    "Consumer brands",
-    "Real estate investments",
-    "Stocks & commodities",
+  title: "Building companies from the ground up",
+  line: "I direct and build companies in sourcing, manufacturing, technology and consumer brands, and invest in real estate, stocks and commodities.",
+  primary: { label: "View my ventures", href: "#ventures" },
+  secondary: { label: "Connect via Email", href: emailHref },
+  /** Tags around the mark: label, x and y in a 620 × 620 box, rotation. */
+  tags: [
+    { label: "Sourcing", x: 130, y: 190, r: -8 },
+    { label: "Manufacturing", x: 360, y: 130, r: 5 },
+    { label: "Technology", x: 440, y: 290, r: -4 },
+    { label: "Consumer brands", x: 30, y: 440, r: 6 },
+    { label: "Investments", x: 280, y: 530, r: -6 },
   ],
 };
 
-export const metrics = [
-  { value: 6, suffix: "+", label: "Areas of Work" },
-  { value: 9, suffix: "+", label: "Ventures" },
-] as const;
+export const reveal = {
+  areas: ["Sourcing", "Manufacturing", "Technology", "Consumer brands", "Real estate", "Stocks & commodities"],
+  line: "BUILDING FROM THE GROUND UP",
+};
 
-export const about = {
-  heading: "About Me",
-  body: "I build and direct companies, and I am also active in real estate investments and stocks and commodities. I have experience in Hong Kong, and was selected to participate in CUPP and present Van‑ber during the London programme. I like exploring new opportunities and building things from the ground up.",
-  /** Small facts already stated in the body. */
-  tags: ["Hong Kong", "CUPP", "London programme", "Van‑ber"],
-  /** The same facts as the body, set out as a short fact sheet. */
-  facts: [
-    { label: "Experience", value: "Hong Kong" },
-    { label: "Programme", value: "CUPP, Cyberport" },
-    { label: "Presented", value: "Van‑ber, in London" },
-    { label: "Also active in", value: "Real estate, stocks & commodities" },
+export const statement = {
+  lead: "You bring the idea.",
+  rest: "I’ve built the groundwork nine times.",
+};
+
+export type Venture = {
+  name: string;
+  summary: string;
+  photo: string;
+  logo?: string;
+  wordmark?: string;
+  href?: string;
+};
+
+export const ventures = {
+  heading: "My businesses",
+  line: "Companies I direct or founded, an investment, and the parent behind the ecommerce brands.",
+  items: [
+    { name: "AFJA Trading Limited", summary: "Garments manufacturing.", photo: img("work-manufacturing"), logo: "/logos/afja.svg", href: "https://www.afjatrading.com/" },
+    { name: "F&A Sourcing Limited", summary: "Garments manufacturing and apparel sourcing.", photo: img("journey-factory"), logo: "/logos/fa.svg" },
+    { name: "Van‑ber", summary: "A technology venture developed around a gap in local transportation in Hong Kong.", photo: img("journey-hong-kong-street"), logo: "/logos/vanber.svg" },
+    { name: "Phantom Imports", summary: "Imports cars from Japan and sells them in Pakistan.", photo: img("journey-port"), logo: "/logos/phantom-imports.svg" },
+    { name: "IT Traders Pakistan", summary: "The parent company behind the ecommerce businesses.", photo: img("hero-hong-kong"), wordmark: "IT TRADERS" },
+    { name: "AJ Sourcing Limited", summary: "Sourcing products from China to anywhere in the world.", photo: img("work-sourcing"), logo: "/logos/aj.svg" },
+    { name: "The Bare Edit", summary: "An everyday jewellery brand.", photo: img("work-consumer"), logo: "/logos/bare-edit.svg", href: "https://www.thebareedit.pk/" },
+    { name: "Protect It", summary: "A car accessories brand.", photo: img("journey-hong-kong-street"), logo: "/logos/protect-it.svg", href: "https://www.protectit.pk/" },
+    { name: "Pause It", summary: "Products designed to help pause everyday discomfort.", photo: img("work-real-estate"), logo: "/logos/pause-it.svg", href: "https://pauseit.pk/" },
+  ] satisfies Venture[],
+};
+
+export const before = {
+  title: ["BEFORE THE", "COMPANY"],
+  cards: [
+    { title: "Make it real.", tag: "MANUFACTURING · 2022", photo: img("journey-factory"), r: -7 },
+    { title: "Get it moving.", tag: "SOURCING · SHIPPING", photo: img("journey-port"), r: 6 },
+  ],
+};
+
+export const how = {
+  heading: "How I work",
+  line: "Before any company exists, there is groundwork. These are the five things I do for every venture, which is why",
+  strong: "I work across sourcing, manufacturing, technology, brands and investment at once.",
+  cta: "Work with me →",
+  steps: [
+    { title: "Source", text: "Find the right product and the right supplier. I source from China to anywhere in the world.", r: -4, dy: 0 },
+    { title: "Manufacture", text: "Make it well, at a quality and scale that holds up. I manufacture garments in Hong Kong and China.", r: -7, dy: 34 },
+    { title: "Build the tech", text: "Solve a real gap, not an imagined one. Van‑ber started from a transport gap in Hong Kong.", r: 3, dy: 70 },
+    { title: "Build the brand", text: "Put a name on it that customers trust. Three consumer brands, launched in Pakistan.", r: -3, dy: 18 },
+    { title: "Invest", text: "Put capital to work where it compounds: imports, real estate, stocks and commodities.", r: 5, dy: 60 },
   ],
 };
 
 export const journey = {
-  heading: "My Journey",
-  line: "From manufacturing and sourcing, through Van‑ber, into new brands.",
-  chapters: [
-    {
-      index: "1",
-      title: "Manufacturing & Sourcing",
-      text: "Started in garments manufacturing and apparel sourcing.",
-      years: "2022",
-      ventures: ["AFJA Trading", "F&A Sourcing"],
-      image: { src: "/images/journey-factory.jpg", alt: "A garment factory floor.", width: 1400, height: 933 } satisfies Photo,
-    },
-    {
-      index: "2",
-      title: "Exploring Technology",
-      text: "Expanded into technology with Van‑ber in Hong Kong.",
-      years: "2025",
-      ventures: ["Van‑ber"],
-      image: { src: "/images/journey-hong-kong-street.jpg", alt: "A Hong Kong street at night.", width: 1400, height: 933 } satisfies Photo,
-    },
-    {
-      index: "3",
-      title: "Building Across Opportunities",
-      text: "Expanded into sourcing, consumer brands, and investments.",
-      years: "2024 – 2026",
-      ventures: ["Phantom Imports", "AJ Sourcing", "The Bare Edit", "Protect It", "Pause It"],
-      image: { src: "/images/journey-port.jpg", alt: "Shipping containers at a port, from above.", width: 1400, height: 933 } satisfies Photo,
-    },
-  ],
-};
-
-export type WorkIcon = "plane" | "factory" | "cpu" | "cart" | "building" | "trend";
-
-export const work = {
-  heading: "My Work",
-  line: "Sourcing, manufacturing, technology, consumer brands, real estate investments, and stocks and commodities.",
+  heading: "My journey",
+  line: "From the factory floor to new brands, one company at a time.",
   items: [
-    {
-      icon: "plane" as WorkIcon,
-      label: "Sourcing",
-      image: "/images/work-sourcing.jpg",
-      text: "I source products from China to anywhere in the world through AJ Sourcing Limited.",
-      links: ["AJ Sourcing"],
-    },
-    {
-      icon: "factory" as WorkIcon,
-      label: "Manufacturing",
-      image: "/images/work-manufacturing.jpg",
-      text: "I manufacture garments through AFJA Trading Limited and F&A Sourcing Limited.",
-      links: ["AFJA Trading", "F&A Sourcing"],
-    },
-    {
-      icon: "cpu" as WorkIcon,
-      label: "Technology",
-      image: "/images/work-technology.jpg",
-      text: "I developed Van‑ber around a transportation gap in Hong Kong.",
-      links: ["Van‑ber"],
-    },
-    {
-      icon: "cart" as WorkIcon,
-      label: "Consumer brands",
-      image: "/images/work-consumer.jpg",
-      text: "I direct The Bare Edit, Protect It, and Pause It.",
-      links: ["The Bare Edit", "Protect It", "Pause It"],
-    },
-    {
-      icon: "building" as WorkIcon,
-      label: "Real estate investments",
-      image: "/images/work-real-estate.jpg",
-      text: "I am active in real estate investments.",
-      links: [],
-    },
-    {
-      icon: "trend" as WorkIcon,
-      label: "Stocks & commodities",
-      image: "/images/work-markets.jpg",
-      text: "I am active in stocks and commodities.",
-      links: [],
-    },
+    { year: "2022", title: "AFJA Trading and F&A Sourcing", text: "Started in garments: manufacturing in Hong Kong and China, and sourcing apparel for brands.", photo: img("work-manufacturing") },
+    { year: "2024", title: "Phantom Imports", text: "Invested in importing cars from Japan to sell in Pakistan.", photo: img("journey-port") },
+    { year: "2025", title: "Van‑ber", text: "Built a technology venture around a gap in local transportation in Hong Kong.", photo: img("journey-hong-kong-street") },
+    { year: "CUPP", title: "London bootcamp", text: "Selected through Cyberport’s University Partnership Programme to attend the London bootcamp and present Van‑ber to investors.", photo: img("london-tower-bridge") },
+    { year: "2026", title: "AJ Sourcing and IT Traders", text: "Sourcing from China to anywhere, and the parent company behind three consumer brands in Pakistan.", photo: img("work-sourcing") },
+    { year: "2026", title: "The Bare Edit, Protect It, Pause It", text: "Three consumer brands launched in Pakistan: jewellery, car accessories and everyday comfort.", photo: img("work-consumer") },
   ],
 };
 
-export type VentureGroup =
-  | "Manufacturing"
-  | "Sourcing"
-  | "Technology"
-  | "Consumer"
-  | "Parent"
-  | "Investment";
-
-export type Venture = {
-  name: string;
-  role: string;
-  year: string;
-  group: VentureGroup;
-  summary: string;
-  href?: string;
-  logo?: string;
-};
-
-export const ventures = {
-  heading: "My Businesses & Ventures",
-  line: "Companies I direct or founded, an investment, and the parent behind the ecommerce brands.",
-  items: [
-    {
-      name: "AFJA Trading Limited",
-      role: "Director",
-      year: "2022",
-      group: "Manufacturing",
-      summary: "Garments manufacturing.",
-      href: "https://www.afjatrading.com/",
-      logo: "/logos/afja.svg",
-    },
-    {
-      name: "F&A Sourcing Limited",
-      role: "Director",
-      year: "2022",
-      group: "Manufacturing",
-      summary: "Garments manufacturing and apparel sourcing.",
-      logo: "/logos/fa.svg",
-    },
-    {
-      name: "Van‑ber",
-      role: "Founder",
-      year: "2025",
-      group: "Technology",
-      summary: "A technology venture developed around a gap in local transportation in Hong Kong.",
-      logo: "/logos/vanber.svg",
-    },
-    {
-      name: "Phantom Imports",
-      role: "Investor",
-      year: "2024",
-      group: "Investment",
-      summary: "Imports cars from Japan and sells them in Pakistan.",
-      logo: "/logos/phantom-imports.svg",
-    },
-    {
-      name: "IT Traders Pakistan",
-      role: "Director",
-      year: "2026",
-      group: "Parent",
-      summary: "The parent company behind the ecommerce businesses.",
-    },
-    {
-      name: "AJ Sourcing Limited",
-      role: "Director",
-      year: "2026",
-      group: "Sourcing",
-      summary: "Sourcing products from China to anywhere in the world.",
-      logo: "/logos/aj.svg",
-    },
-    {
-      name: "The Bare Edit",
-      role: "Director",
-      year: "2026",
-      group: "Consumer",
-      summary: "An everyday jewellery brand.",
-      href: "https://www.thebareedit.pk/",
-      logo: "/logos/bare-edit.svg",
-    },
-    {
-      name: "Protect It",
-      role: "Director",
-      year: "2026",
-      group: "Consumer",
-      summary: "A car accessories brand.",
-      href: "https://www.protectit.pk/",
-      logo: "/logos/protect-it.svg",
-    },
-    {
-      name: "Pause It",
-      role: "Director",
-      year: "2026",
-      group: "Consumer",
-      summary: "Products designed to help pause everyday discomfort.",
-      href: "https://pauseit.pk/",
-      logo: "/logos/pause-it.svg",
-    },
-  ] satisfies Venture[],
-};
-
-export const quotes = {
-  heading: person.fullName,
-  role: "Entrepreneur",
-  line: "I like exploring new opportunities and building things from the ground up.",
-  image: {
-    src: "/images/quote-towers.jpg",
-    alt: "",
-    width: 2000,
-    height: 1333,
-    position: "center",
-  } satisfies Photo,
-};
-
-export const milestones = {
-  heading: "CUPP Milestone",
-  image: { src: "/images/london-tower-bridge.jpg", alt: "Tower Bridge in London at dusk.", width: 1600, height: 1067 } satisfies Photo,
-  line: "I was selected through the Cyberport University Partnership Programme (CUPP) to attend the London bootcamp and present Van‑ber to investors and industry professionals.",
-  highlights: [
-    {
-      title: "Cyberport University Partnership Programme",
-      text: "I participated in one of Hong Kong's leading entrepreneurship programmes.",
-      place: "Hong Kong",
-    },
-    {
-      title: "London Bootcamp",
-      text: "I travelled to London as part of the programme.",
-      place: "London",
-    },
-    {
-      title: "Investor Presentation",
-      text: "I presented the Van‑ber concept to investors and industry professionals.",
-      place: "London",
-    },
-  ],
-};
-
-/** Places named across the story, shown with their live local time. */
-export const reach = {
-  heading: "Where the Work Happens",
-  line: "The places behind the companies, the programme, and the trade routes.",
-  places: [
-    { name: "Hong Kong", zone: "Asia/Hong_Kong", note: "Van‑ber and the CUPP programme." },
-    { name: "London", zone: "Europe/London", note: "The CUPP bootcamp and the Van‑ber presentation." },
-    { name: "China", zone: "Asia/Shanghai", note: "Products sourced through AJ Sourcing." },
-    { name: "Japan", zone: "Asia/Tokyo", note: "Cars imported by Phantom Imports." },
-    { name: "Pakistan", zone: "Asia/Karachi", note: "IT Traders Pakistan and its brands." },
+export const places = {
+  heading: "Hong Kong to the world",
+  line: "Based in Hong Kong. Sourcing in China, cars from Japan, brands in Pakistan, and investors in London.",
+  cta: "Work with me →",
+  /** Floating photos: parallax speed, x, y, width, height (in a 1440 × 960 frame), rotation. */
+  photos: [
+    { s: 0.15, x: 60, y: 90, w: 230, h: 290, r: -5, photo: img("hero-hong-kong") },
+    { s: 0.25, x: 330, y: 40, w: 200, h: 250, r: 4, photo: img("journey-factory") },
+    { s: 0.35, x: 1130, y: 70, w: 250, h: 300, r: 6, photo: img("london-tower-bridge") },
+    { s: 0.15, x: 920, y: 30, w: 180, h: 220, r: -4, photo: img("quote-towers") },
+    { s: 0.25, x: -20, y: 520, w: 260, h: 320, r: 4, photo: img("journey-port") },
+    { s: 0.35, x: 300, y: 600, w: 210, h: 260, r: -6, photo: img("work-technology") },
+    { s: 0.15, x: 940, y: 600, w: 220, h: 270, r: 5, photo: img("work-real-estate") },
+    { s: 0.25, x: 1190, y: 500, w: 230, h: 290, r: -3, photo: img("work-markets") },
   ],
 };
 
 export const contact = {
-  heading: "Let's Connect",
-  line: "For business, sourcing, manufacturing, or partnership conversations.",
-  cta: "Connect via Email",
-  /** Leave blank until the real address is supplied; then use the bare address. */
-  email: "",
-  signoff: person.fullName,
-  legal: "© 2026 All rights reserved.",
+  heading: "Let’s talk",
+  line: "For business, sourcing, manufacturing or partnership conversations. Here is what people usually ask first.",
+  questions: [
+    { q: "Can you source products for me?", a: "Yes. Through AJ Sourcing Limited I source products from China and ship them to anywhere in the world." },
+    { q: "Do you manufacture garments?", a: "Yes. AFJA Trading and F&A Sourcing manufacture garments and source apparel in Hong Kong and China." },
+    { q: "Are you open to partnerships?", a: "Yes, for sourcing, manufacturing, technology or a brand you are building. I also invest in imports, real estate, stocks and commodities." },
+    { q: "Where are you based?", a: "Hong Kong. The work runs across China, Japan, Pakistan and London." },
+  ],
+  photo: img("quote-towers"),
+  photoLabel: "Hong Kong",
+};
+
+export const footer = {
+  line: "Building from the ground up,",
+  muted: "from Hong Kong to the world.",
+  cta: "Start a conversation →",
+  basedIn: [
+    { label: "Hong Kong", href: "#places" },
+    { label: "Sourcing in China", href: "#places" },
+  ],
+  legal: "© 2026 Ahmad Amir",
 };
