@@ -968,32 +968,35 @@ a {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10, 14, 20, 0) 30%, rgba(10, 14, 20, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(10, 14, 20, 0) 30%, rgba(10, 14, 20, 0.8) 66%, rgba(10, 14, 20, 0.95) 100%);
 }
 .j-card-text {
   position: absolute;
   z-index: 1;
   left: 32px;
   right: 32px;
-  bottom: 30px;
+  bottom: 32px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 .j-year {
-  font: 400 clamp(44px, 4.4vw, 64px) / 1 var(--display);
-  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+  font: 400 clamp(18px, 1.5vw, 21px) / 1 var(--display);
   color: var(--gold);
 }
 .j-card h3 {
-  font-size: clamp(21px, 1.8vw, 26px);
-  line-height: 1.15;
+  font-size: clamp(26px, 2.35vw, 34px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
   color: var(--cream);
 }
 .j-card p {
-  font-size: 15px;
-  line-height: 1.55;
-  color: #c9d2dc;
+  margin-top: 14px;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: #d8dfe7;
 }
 
 /* Photo wall */
