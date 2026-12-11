@@ -605,9 +605,9 @@ a {
   list-style: none;
   margin: 0;
   padding-left: 0;
-  width: 100%;
-  max-width: 380px;
-  justify-self: end;
+  /* Sits closer to the photo than the heading on the other side does. */
+  margin-left: calc(clamp(32px, 3.9vw, 56px) * -0.5);
+  max-width: 640px;
 }
 .v-list li {
   display: flex;
