@@ -3,7 +3,7 @@ import { before, how } from "../content/site";
 export function HowIWork() {
   return (
     <div className="before-pin" data-pin="before">
-      <section className="before dark" aria-label="Before the company">
+      <section className="before dark" aria-label="Started in garments">
         {before.cards.map((c, k) => (
           <div key={c.title} className={`b-card b-card-${k}`} data-bcard data-r={c.r} style={{ rotate: `${c.r}deg` }}>
             <img src={c.photo} alt="" loading="lazy" />

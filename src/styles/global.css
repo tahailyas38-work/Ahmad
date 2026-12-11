@@ -153,11 +153,24 @@ a {
   overflow: hidden;
 }
 .hero-pin {
+  z-index: 1;
   height: 135vh;
-  background: var(--ink);
 }
 .reveal-pin {
   height: 210vh;
+}
+/* The mark draws behind the hero as the hero shrinks: both pins share one screen. */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .hero-pin {
+    pointer-events: none;
+  }
+  .hero-card {
+    pointer-events: auto;
+  }
+  .reveal-pin {
+    height: 225vh;
+    margin-top: -135vh;
+  }
 }
 
 /* Nav */
@@ -167,6 +180,7 @@ a {
   left: 50%;
   translate: -50% 0;
   z-index: 100;
+  width: max-content;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -203,6 +217,7 @@ a {
   gap: 2px;
 }
 .nav-links a {
+  white-space: nowrap;
   text-decoration: none;
   padding: 10px 14px;
   border-radius: 8px;
@@ -214,6 +229,20 @@ a {
   background: rgba(255, 255, 255, 0.06);
   color: var(--cream);
 }
+.nav-mail {
+  display: inline-flex;
+  padding: 8px;
+  margin-left: 4px;
+  border-radius: 10px;
+  background: rgba(244, 241, 235, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(244, 241, 235, 0.08);
+  color: var(--cream);
+  transition: background 0.2s, color 0.2s;
+}
+.nav-mail:hover {
+  background: rgba(244, 241, 235, 0.14);
+  color: var(--gold);
+}
 .nav-cta {
   margin-left: 4px;
 }
@@ -222,7 +251,6 @@ a {
 .hero {
   position: relative;
   height: 100%;
-  background: var(--ink);
 }
 .hero-card {
   position: absolute;
@@ -320,11 +348,11 @@ a {
 .hero-tag {
   animation: pop-in 0.6s ease both;
 }
-.hero-tag:nth-of-type(1) { animation-delay: 1.9s; }
-.hero-tag:nth-of-type(2) { animation-delay: 2s; }
-.hero-tag:nth-of-type(3) { animation-delay: 2.1s; }
-.hero-tag:nth-of-type(4) { animation-delay: 2.2s; }
-.hero-tag:nth-of-type(5) { animation-delay: 2.3s; }
+.hero-tag:nth-of-type(1) { animation-delay: calc(var(--tag-at, 1.9s) + 0.0s); }
+.hero-tag:nth-of-type(2) { animation-delay: calc(var(--tag-at, 1.9s) + 0.1s); }
+.hero-tag:nth-of-type(3) { animation-delay: calc(var(--tag-at, 1.9s) + 0.2s); }
+.hero-tag:nth-of-type(4) { animation-delay: calc(var(--tag-at, 1.9s) + 0.3s); }
+.hero-tag:nth-of-type(5) { animation-delay: calc(var(--tag-at, 1.9s) + 0.4s); }
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -336,6 +364,76 @@ a {
     opacity: 0;
     scale: 0.9;
   }
+}
+
+/* Splash: the mark draws and fills, then flies to its place in the hero */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+}
+.splash-leaving .splash {
+  pointer-events: none;
+}
+.splash-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--ink) var(--dots-dark) 0 0 / 28px 28px;
+}
+.splash-mark {
+  position: absolute;
+  left: calc(50% - min(110px, 24vw));
+  top: calc(50% - min(110px, 24vw) - 36px);
+  width: min(220px, 48vw);
+  height: min(220px, 48vw);
+  overflow: visible;
+  transform-origin: 0 0;
+  filter: drop-shadow(0 0 36px rgba(201, 164, 106, 0.35));
+}
+.splash-line {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 10;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hero-draw 1s 0.1s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+.splash-rise {
+  transform: translateY(1500px);
+  animation: splash-rise 0.7s 0.85s cubic-bezier(0.5, 0, 0.2, 1) forwards;
+}
+@keyframes splash-rise {
+  to {
+    transform: none;
+  }
+}
+.splash-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + min(110px, 24vw) - 4px);
+  text-align: center;
+  font: 400 24px var(--display);
+  letter-spacing: -0.01em;
+  color: var(--cream);
+}
+.splash-name {
+  animation: rise-in 0.6s 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.splashed .hero-mark path {
+  animation: none;
+  fill-opacity: 1;
+  stroke-dashoffset: 0;
+}
+.splashed .hero-tag {
+  --tag-at: 0.6s;
+}
+.splashing .hero-mark {
+  visibility: hidden;
+}
+.splashing:not(.splash-leaving) :is(.hero-copy > *, .hero-tag) {
+  animation-play-state: paused;
 }
 
 /* Reveal */
@@ -470,12 +568,13 @@ a {
 /* Ventures */
 .ventures {
   display: grid;
-  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr) minmax(260px, 380px);
+  --photo-w: min(480px, 32vw, 58vh);
+  --photo-h: calc(var(--photo-w) * 1.25);
+  grid-template-columns: minmax(0, 1fr) var(--photo-w) minmax(270px, 1fr);
   gap: clamp(32px, 3.9vw, 56px);
   align-items: start;
-  padding: 0 clamp(24px, 4.4vw, 64px);
+  padding: 0 var(--pad);
   color: #eef0f3;
-  --photo-h: min(640px, 72vh);
 }
 .v-side {
   position: sticky;
@@ -495,6 +594,7 @@ a {
   letter-spacing: -0.03em;
 }
 .v-intro p {
+  max-width: 320px;
   font-size: 16px;
   line-height: 1.6;
   color: var(--slate);
@@ -519,22 +619,43 @@ a {
   height: 100%;
   object-fit: cover;
 }
+.v-photo::after {
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(180deg, rgba(10, 14, 20, 0), rgba(10, 14, 20, 0.85));
+}
 .v-caption {
-  display: none;
+  position: absolute;
+  z-index: 1;
+  left: 24px;
+  right: 24px;
+  bottom: 22px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--cream);
 }
 .v-list {
   list-style: none;
   margin: 0;
   padding-left: 0;
+  width: 100%;
+  max-width: 380px;
+  justify-self: end;
 }
 .v-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   border-top: 1px solid #1f3247;
 }
 .v-list li:last-child {
   border-bottom: 1px solid #1f3247;
 }
 .v-list button {
-  width: 100%;
+  /* Leaves room for the arrow only, so the description always wraps below. */
+  flex: 1 0 calc(100% - 36px);
+  min-width: 0;
   display: flex;
   align-items: baseline;
   gap: 16px;
@@ -558,31 +679,70 @@ a {
   flex-shrink: 0;
 }
 .v-name {
-  font: 400 21px/1.1 var(--display);
-  transition: font-size 0.3s ease;
+  font: 400 20px/24px var(--display);
+  transition: font-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .v-list .on .v-name {
-  font-size: 30px;
+  line-height: 1.2;
+  font-size: clamp(22px, 1.9vw, 28px);
 }
-.v-detail {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 0 0 18px 38px;
-  animation: rise-in 0.4s ease both;
-}
-.v-detail p {
-  font-size: 15px;
-  line-height: 1.6;
-  color: #c9d2dc;
-}
-.v-detail a {
-  font-size: 14px;
+.v-list .on .v-num {
   color: var(--gold);
 }
-.v-soon {
-  font-size: 14px;
+/* Five lines reserved, so the list keeps its height as the active business changes. */
+.v-about {
+  flex: 0 0 100%;
+  min-height: calc(5 * 1.55em + 20px);
+  padding: 0 0 20px 38px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #c9d2dc;
+  animation: rise-in 0.4s ease both;
+}
+@media (max-width: 1279px) {
+  .v-about {
+    padding-left: 0;
+    font-size: 14px;
+  }
+  .v-list button {
+    gap: 8px;
+  }
+  .v-list .on .v-name {
+    font-size: 21px;
+  }
+}
+.v-go {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 12px 4px 12px 14px;
   color: #5b7590;
+  transition: color 0.3s, translate 0.3s;
+}
+.v-list .on .v-go,
+.v-go:hover {
+  color: var(--gold);
+}
+.v-go:hover {
+  translate: 2px -2px;
+}
+/* Short screens: tighter rows, clear of the nav. */
+@media (min-width: 900px) and (max-height: 800px) {
+  .v-list {
+    padding-top: 72px;
+  }
+  .v-list button {
+    padding: 8px 0;
+  }
+  .v-go {
+    padding-block: 7px;
+  }
+}
+/* On desktop the list describes the business, so the photo stays clean. */
+@media (min-width: 900px) {
+  .v-caption,
+  .v-photo::after {
+    display: none;
+  }
 }
 
 /* Before the company, then How I work rising over it */
@@ -999,87 +1159,6 @@ a {
   color: var(--cream);
 }
 
-/* Footer */
-.footer {
-  position: relative;
-  overflow: hidden;
-  padding: 120px var(--pad) 0;
-  color: var(--slate);
-}
-.f-top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 80px;
-  align-items: start;
-}
-.f-lead {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 28px;
-  max-width: 560px;
-}
-.f-lead p {
-  font: 400 clamp(30px, 3.05vw, 44px) / 1.1 var(--display);
-  letter-spacing: -0.02em;
-  color: var(--cream);
-}
-.f-lead p span {
-  color: #7f8fa3;
-}
-.f-lead .btn {
-  border-radius: 14px;
-}
-.f-cols {
-  display: flex;
-  gap: 72px;
-  padding-top: 8px;
-}
-.f-col {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.f-col span {
-  font-size: 13px;
-  color: #5e6b7b;
-}
-.f-col a,
-.f-bar a {
-  text-decoration: none;
-  color: #c9d2dd;
-  font-size: 16px;
-  transition: color 0.2s;
-}
-.f-col a:hover,
-.f-bar a:hover {
-  color: var(--gold);
-}
-.f-bar {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 96px;
-  padding: 22px 0;
-  border-top: 1px solid #1a2330;
-  font-size: 13px;
-  color: #5e6b7b;
-}
-.f-bar a {
-  font-size: 13px;
-  color: var(--slate);
-}
-.f-word {
-  margin: 0 0 -0.2em;
-  text-align: center;
-  font: 400 clamp(64px, 16.4vw, 236px) / 1 var(--display);
-  letter-spacing: -0.05em;
-  white-space: nowrap;
-  background: linear-gradient(180deg, rgba(201, 164, 106, 0.55) 0%, rgba(201, 164, 106, 0.06) 78%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 /* Tablet and phone: the pins that need width give way to plain stacks. */
 @media (max-width: 899px) {
   .hero-pin {
@@ -1300,20 +1379,6 @@ a {
   .c-photo {
     height: 360px;
   }
-  .footer {
-    padding: 90px 20px 0;
-  }
-  .f-top {
-    grid-template-columns: 1fr;
-    gap: 56px;
-  }
-  .f-cols {
-    flex-wrap: wrap;
-    gap: 40px;
-  }
-  .f-bar {
-    margin-top: 64px;
-  }
 }
 
 @media (max-width: 640px) {
@@ -1324,6 +1389,9 @@ a {
   }
   .nav-links {
     display: none;
+  }
+  .nav-mail {
+    margin-left: auto;
   }
   .nav-brand {
     border-right: 0;

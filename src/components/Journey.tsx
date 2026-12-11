@@ -2,9 +2,9 @@ import { journey } from "../content/site";
 
 export function Journey() {
   return (
-    <div className="pin journey-pin" data-pin="journey">
+    <div id="journey" className="pin journey-pin" data-pin="journey">
       <div className="stick light">
-        <section id="journey" className="journey">
+        <section className="journey">
           <div className="j-head">
             <h2>
               {journey.heading}

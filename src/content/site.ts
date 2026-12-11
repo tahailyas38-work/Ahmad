@@ -51,6 +51,8 @@ export const statement = {
 export type Venture = {
   name: string;
   summary: string;
+  /** Four or five lines, shown beside the photos on desktop. */
+  about: string;
   photo: string;
   logo?: string;
   wordmark?: string;
@@ -61,23 +63,32 @@ export const ventures = {
   heading: "My businesses",
   line: "Companies I direct or founded, an investment, and the parent behind the ecommerce brands.",
   items: [
-    { name: "AFJA Trading Limited", summary: "Garments manufacturing.", photo: img("work-manufacturing"), logo: "/logos/afja.svg", href: "https://www.afjatrading.com/" },
-    { name: "F&A Sourcing Limited", summary: "Garments manufacturing and apparel sourcing.", photo: img("journey-factory"), logo: "/logos/fa.svg" },
-    { name: "Van‑ber", summary: "A technology venture developed around a gap in local transportation in Hong Kong.", photo: img("journey-hong-kong-street"), logo: "/logos/vanber.svg" },
-    { name: "Phantom Imports", summary: "Imports cars from Japan and sells them in Pakistan.", photo: img("journey-port"), logo: "/logos/phantom-imports.svg" },
-    { name: "IT Traders Pakistan", summary: "The parent company behind the ecommerce businesses.", photo: img("hero-hong-kong"), wordmark: "IT TRADERS" },
-    { name: "AJ Sourcing Limited", summary: "Sourcing products from China to anywhere in the world.", photo: img("work-sourcing"), logo: "/logos/aj.svg" },
-    { name: "The Bare Edit", summary: "An everyday jewellery brand.", photo: img("work-consumer"), logo: "/logos/bare-edit.svg", href: "https://www.thebareedit.pk/" },
-    { name: "Protect It", summary: "A car accessories brand.", photo: img("journey-hong-kong-street"), logo: "/logos/protect-it.svg", href: "https://www.protectit.pk/" },
-    { name: "Pause It", summary: "Products designed to help pause everyday discomfort.", photo: img("work-real-estate"), logo: "/logos/pause-it.svg", href: "https://pauseit.pk/" },
+    { name: "AFJA Trading Limited", summary: "Garments manufacturing.",
+      about: "Makes woven and knit garments for apparel brands around the world, from casualwear and sportswear to uniforms. Founded in 2007, with production in China and Vietnam.", photo: img("work-manufacturing"), logo: "/logos/afja.svg", href: "https://www.afjatrading.com/" },
+    { name: "F&A Sourcing Limited", summary: "Garments manufacturing and apparel sourcing.",
+      about: "Works alongside AFJA Trading to manufacture garments and source apparel for brands. Together they take an order from fabric and first sample through to production and shipping.", photo: img("journey-factory"), logo: "/logos/fa.svg" },
+    { name: "Van‑ber", summary: "A technology venture developed around a gap in local transportation in Hong Kong.",
+      about: "A technology venture built around a gap in local transportation in Hong Kong. I presented it to investors at a London bootcamp, through Cyberport’s University Partnership Programme.", photo: img("journey-hong-kong-street"), logo: "/logos/vanber.svg" },
+    { name: "Phantom Imports", summary: "Imports cars from Japan and sells them in Pakistan.",
+      about: "Imports cars from Japan and sells them in Pakistan. I invested in 2024, alongside my investments in real estate, stocks and commodities.", photo: img("journey-port"), logo: "/logos/phantom-imports.svg" },
+    { name: "IT Traders Pakistan", summary: "The parent company behind the ecommerce businesses.",
+      about: "The Lahore company behind three ecommerce brands: The Bare Edit, Protect It and Pause It. Between them they sell jewellery, car accessories and self-care products online.", photo: img("hero-hong-kong"), wordmark: "IT TRADERS" },
+    { name: "AJ Sourcing Limited", summary: "Sourcing products from China to anywhere in the world.",
+      about: "Sources products from China for businesses anywhere in the world. The Hong Kong team finds manufacturers, coordinates production, inspects quality and arranges delivery to your door.", photo: img("work-sourcing"), logo: "/logos/aj.svg" },
+    { name: "The Bare Edit", summary: "An everyday jewellery brand.",
+      about: "Jewellery made for every day: necklaces, bracelets, bangles, rings, earrings and anklets. Quietly elevated pieces, designed to be worn on repeat.", photo: img("work-consumer"), logo: "/logos/bare-edit.svg", href: "https://www.thebareedit.pk/" },
+    { name: "Protect It", summary: "A car accessories brand.",
+      about: "Car care and accessories for drivers in Pakistan, including screen protectors made for Haval and Jaecoo models, cleaning kits, leather care and car aroma.", photo: img("journey-hong-kong-street"), logo: "/logos/protect-it.svg", href: "https://www.protectit.pk/" },
+    { name: "Pause It", summary: "Products designed to help pause everyday discomfort.",
+      about: "Small products for life’s everyday interruptions: patches and self-care for sleep, travel and cramps. Pause the interruption, then get on with the day.", photo: img("work-real-estate"), logo: "/logos/pause-it.svg", href: "https://pauseit.pk/" },
   ] satisfies Venture[],
 };
 
 export const before = {
-  title: ["BEFORE THE", "COMPANY"],
+  title: ["STARTED IN", "GARMENTS"],
   cards: [
-    { title: "Make it real.", tag: "MANUFACTURING · 2022", photo: img("journey-factory"), r: -7 },
-    { title: "Get it moving.", tag: "SOURCING · SHIPPING", photo: img("journey-port"), r: 6 },
+    { title: "Making clothes.", tag: "MANUFACTURING · 2022", photo: img("journey-factory"), r: -7 },
+    { title: "Sourcing for brands.", tag: "APPAREL · 2022", photo: img("work-sourcing"), r: 6 },
   ],
 };
 
@@ -136,15 +147,4 @@ export const contact = {
   ],
   photo: img("quote-towers"),
   photoLabel: "Hong Kong",
-};
-
-export const footer = {
-  line: "Building from the ground up,",
-  muted: "from Hong Kong to the world.",
-  cta: "Start a conversation →",
-  basedIn: [
-    { label: "Hong Kong", href: "#places" },
-    { label: "Sourcing in China", href: "#places" },
-  ],
-  legal: "© 2026 Ahmad Amir",
 };

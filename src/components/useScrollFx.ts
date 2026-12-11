@@ -69,15 +69,20 @@ export function useScrollFx(onActiveVenture: (k: number) => void) {
       if (heroCard) {
         const q = isDesk && !still ? pinProgress(heroPin, vh) : 0;
         heroCard.style.transform = q ? `scale(${1 - 0.82 * ease(q)})` : "";
-        heroCard.style.opacity = String(1 - clamp((q - 0.4) / 0.5));
+        const o = 1 - clamp((q - 0.4) / 0.5);
+        heroCard.style.opacity = String(o);
+        heroCard.style.visibility = o ? "" : "hidden";
         heroCard.style.borderRadius = `${24 + q * 40}px`;
       }
 
-      // Reveal: outline draws, the mark fills from the ground up, then the rows appear.
-      const p = still ? 1 : pinProgress(revealPin, vh);
-      const d = clamp(p / 0.26);
-      const f = clamp((p - 0.24) / 0.16);
-      const tx = clamp((p - 0.36) / 0.16);
+      // Reveal: shares the screen with the shrinking hero on desktop, so the mark
+      // starts drawing while the hero is still leaving. `s` is in screens scrolled;
+      // on phones it starts as the section comes into view.
+      const s = still || !revealPin ? 9 : -revealPin.getBoundingClientRect().top / vh + (isDesk ? 0 : 0.4);
+      const d = clamp((s - 0.1) / 0.28);
+      const f = clamp((s - 0.34) / 0.2);
+      const tx = clamp((s - 0.48) / 0.18);
+      const p = clamp((s - 0.2) / 1.05);
       outlines.forEach((el) => (el.style.strokeDashoffset = String(1 - d)));
       rise?.setAttribute("y", String(1480 - f * 1450));
       rows.forEach((el, k) => {

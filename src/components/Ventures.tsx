@@ -41,18 +41,14 @@ export function Ventures({ active, onPick }: Props) {
                 <span className="v-num">{num(k)}</span>
                 <span className="v-name">{v.name}</span>
               </button>
-              {on ? (
-                <div className="v-detail">
-                  <p>{v.summary}</p>
-                  {v.href ? (
-                    <a href={v.href} target="_blank" rel="noreferrer">
-                      Visit {host(v.href)} ↗
-                    </a>
-                  ) : (
-                    <span className="v-soon">Website coming soon</span>
-                  )}
-                </div>
+              {v.href ? (
+                <a className="v-go" href={v.href} target="_blank" rel="noreferrer" aria-label={`Visit ${host(v.href)}`} title={host(v.href)}>
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M4.5 13.5 13.5 4.5M6 4.5h7.5V12" />
+                  </svg>
+                </a>
               ) : null}
+              {on ? <p className="v-about">{v.about}</p> : null}
             </li>
           );
         })}

@@ -1,13 +1,13 @@
 import { useCallback, useState } from "react";
 import { Companies } from "./components/Companies";
 import { Contact } from "./components/Contact";
-import { Footer } from "./components/Footer";
 import { Hero } from "./components/Hero";
 import { HowIWork } from "./components/HowIWork";
 import { Journey } from "./components/Journey";
 import { Places } from "./components/Places";
 import { Reveal } from "./components/Reveal";
 import { SiteHeader } from "./components/SiteHeader";
+import { Splash } from "./components/Splash";
 import { Ventures } from "./components/Ventures";
 import { reducedMotion, useScrollFx } from "./components/useScrollFx";
 
@@ -25,6 +25,7 @@ export default function App() {
 
   return (
     <>
+      <Splash />
       <a className="skip" href="#content">
         Skip to content
       </a>
@@ -39,7 +40,6 @@ export default function App() {
         <Places />
         <Contact />
       </main>
-      <Footer />
     </>
   );
 }

@@ -3,9 +3,9 @@ import { MARK_PATHS, MARK_VIEWBOX } from "./Mark";
 
 export function Hero() {
   return (
-    <div className="pin hero-pin" data-pin="hero">
+    <div id="top" className="pin hero-pin" data-pin="hero">
       <div className="stick">
-        <section id="top" className="hero">
+        <section className="hero">
           <div className="hero-card" data-hero-card>
             <div className="hero-copy">
               <h1>
