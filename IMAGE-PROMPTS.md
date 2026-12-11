@@ -5,7 +5,7 @@
 ## How to use it
 1. Open a new ChatGPT chat and paste **Step 1**. It sets one look for every picture.
 2. Paste **Batch 1**. ChatGPT usually makes one picture at a time: after each one, reply `next`.
-3. Keep going in the same chat through Batch 5, so the pictures match.
+3. Batches 3 and 4 make all their pictures in one go, so there's no need to type `next`. If it stops early, reply: `Continue with the remaining images. Separate files, no collage.`
 4. Save each picture under the name in the prompt (for example `biz-01-afja.png`) in one folder, then tell Claude where it is.
 
 If you don't want to make all of them at once, start with Batch 1. They're the largest photos on the site.
@@ -84,7 +84,13 @@ Rolls of cloth standing upright in a fabric warehouse aisle, one roll of camel w
 6 images, the cards that slide sideways.
 
 ```text
-Make these 6 images, each as a separate image, in the same look as before.
+Generate all six images below now, in one go. This replaces my earlier instruction: do NOT wait for me to say "next".
+
+Run the image generator six separate times, once per numbered item, so I get six separate image files I can download one by one.
+- Each file shows ONE scene only, filling the whole frame.
+- No collage, grid, contact sheet, split screen, side-by-side or storyboard.
+- Portrait 1024 x 1536, in the same look as the earlier images.
+- Go in order, 1 to 6. Don't ask questions or stop between images. You're only finished when all 6 are done.
 
 1. journey-01-garments (2022, garments)
 A long row of sewing machines in a clean garment workshop at the end of the day, finished dark jackets on a rail in the foreground, warm low sun through high windows.
@@ -99,7 +105,7 @@ A hillside bus stop in Hong Kong at blue hour with a few people waiting, seen fr
 An empty stage and lectern in a small, modern London presentation room at night, seen from the side, with Tower Bridge lit up through the tall window behind it.
 
 5. journey-05-sourcing (2026, sourcing from China)
-A desk seen from above: product samples in plain materials (metal, glass, fabric, wood) laid out in a neat grid on dark felt, with a hand placing the last one.
+A desk seen from above: product samples in plain materials (metal, glass, fabric, wood) arranged neatly on dark felt, with a hand placing the last one.
 
 6. journey-06-brands (2026, three consumer brands)
 Three plain matt boxes in navy, cream and gold standing in a row on dark stone, unprinted, lit like a premium product launch.
@@ -110,7 +116,13 @@ Three plain matt boxes in navy, cream and gold standing in a row on dark stone, 
 8 images, the small floating photos on a light background. These can be a little brighter.
 
 ```text
-Make these 8 images, each as a separate image, in the same look as before.
+Generate all eight images below now, in one go. This replaces my earlier instruction: do NOT wait for me to say "next".
+
+Run the image generator eight separate times, once per numbered item, so I get eight separate image files I can download one by one.
+- Each file shows ONE scene only, filling the whole frame.
+- No collage, grid, contact sheet, split screen, side-by-side or storyboard.
+- Portrait 1024 x 1536, in the same look as the earlier images.
+- Go in order, 1 to 8. Don't ask questions or stop between images. You're only finished when all 8 are done.
 For these only: brighter and airier, and the bottom third doesn't need to be dark.
 
 1. wall-01-hong-kong (Hong Kong)
@@ -143,7 +155,7 @@ A few plain gold bars on black stone, close up, with no stamps or markings, dram
 1 image, the photo beside the questions.
 
 ```text
-Make this image in the same look as before.
+Make this one image, portrait 1024 x 1536, in the same look as the earlier images.
 
 1. contact-01 (Let's talk)
 A refined meeting table by a floor-to-ceiling window high above Hong Kong at dusk: two empty leather chairs, two cups of tea, the city lights just coming on.
