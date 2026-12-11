@@ -1345,7 +1345,6 @@ a {
   .how-cards {
     flex-direction: column;
     align-items: stretch;
-    gap: 16px;
     margin-top: 48px;
     padding-left: 0;
   }
@@ -1353,11 +1352,13 @@ a {
     max-width: none;
     min-height: 0;
     margin-top: 0;
+    padding: 28px 28px 54px;
     flex: none;
-    transform: translateY(var(--rise)) rotate(calc(var(--r) * var(--tilt) * 0.3));
+    transform: translateY(var(--rise)) rotate(calc(var(--r) * var(--tilt) * 0.65));
   }
+  /* Each card overlaps the one above, as they do side by side on desktop. */
   .h-card + .h-card {
-    margin-left: 0;
+    margin: -22px 0 0;
   }
   /* Behind the pinned screen when the phone's address bar slides away. */
   .journey-pin {
@@ -1412,14 +1413,25 @@ a {
   }
   .contact {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 36px;
     padding: 90px 20px;
+  }
+  /* The photo sits between the heading and the questions. */
+  .c-main {
+    display: contents;
+  }
+  .c-photo {
+    order: 1;
+  }
+  .qa-list,
+  .c-main .btn-row {
+    order: 2;
   }
   .qa-answer {
     margin-left: 20px;
   }
   .c-photo {
-    height: 360px;
+    height: 252px;
   }
 }
 

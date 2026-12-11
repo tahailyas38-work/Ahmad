@@ -60,6 +60,9 @@ export function useScrollFx(onActiveVenture: (k: number) => void) {
       }
     };
 
+    let slide = -1;
+    let slideAt = 0;
+
     const tick = () => {
       const vh = window.innerHeight;
       const isDesk = desk.matches;
@@ -114,12 +117,26 @@ export function useScrollFx(onActiveVenture: (k: number) => void) {
         }
       }
 
-      // Before the company: cards drift up and turn, the title shrinks under How I work.
+      // Before the company: cards slide in from their own side, then drift up and
+      // turn while the title shrinks under How I work.
       if (beforePin && !still) {
-        const bp = clamp(-beforePin.getBoundingClientRect().top / vh, 0, 1.5);
+        const top = beforePin.getBoundingClientRect().top / vh;
+        const bp = clamp(-top, 0, 1.5);
+
+        // The slide glides after the scroll position, so a mouse wheel's steps don't show.
+        const goal = clamp((0.55 - top) / 0.85);
+        const now = performance.now();
+        slide = slide < 0 ? goal : slide + (goal - slide) * (1 - Math.exp(-Math.min(now - slideAt, 50) / 140));
+        if (Math.abs(goal - slide) < 0.001) slide = goal;
+        else onScroll();
+        slideAt = now;
+
+        const away = Math.pow(1 - slide, 3);
         bcards.forEach((c, k) => {
-          c.style.transform = `translateY(${-bp * 120 * (k ? 1.4 : 1)}px)`;
-          c.style.rotate = `${Number(c.dataset.r) * (1 + bp)}deg`;
+          // Far enough to clear the edge, tilt and all.
+          const out = k ? c.offsetParent!.clientWidth - c.offsetLeft + 60 : -(c.offsetLeft + c.offsetWidth + 60);
+          c.style.transform = `translate(${out * away}px, ${-bp * 120 * (k ? 1.4 : 1)}px)`;
+          c.style.rotate = `${Number(c.dataset.r) * (1 + bp + away)}deg`;
         });
         if (btitle) {
           btitle.style.transform = `scale(${1 - Math.min(bp, 1) * 0.12})`;

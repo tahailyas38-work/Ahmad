@@ -6,7 +6,8 @@ export function HowIWork() {
       <section className="before dark" aria-label="Started in garments">
         {before.cards.map((c, k) => (
           <div key={c.title} className={`b-card b-card-${k}`} data-bcard data-r={c.r} style={{ rotate: `${c.r}deg` }}>
-            <img src={c.photo} alt="" loading="lazy" />
+            {/* Not lazy: it starts off screen and must be there when it slides in. */}
+            <img src={c.photo} alt="" />
             <div className="b-card-text">
               <span className="b-card-title">{c.title}</span>
               <span className="b-card-tag">{c.tag}</span>
