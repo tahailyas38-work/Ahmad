@@ -968,7 +968,8 @@ a {
 /* Photo wall */
 .places {
   position: relative;
-  overflow: hidden;
+  /* Open at the bottom, so the photo shadows fade into the next section. */
+  clip-path: inset(0 0 -160px);
   height: max(760px, calc(960 * var(--u)));
 }
 .p-frame {
@@ -1389,6 +1390,7 @@ a {
   .p-photo {
     width: 30vw !important;
     height: 38vw !important;
+    box-shadow: 0 12px 30px rgba(18, 20, 23, 0.14);
   }
   .p-photo:nth-child(1) { left: 2% !important; top: 3% !important; }
   .p-photo:nth-child(2) { left: 36% !important; top: 1% !important; }
