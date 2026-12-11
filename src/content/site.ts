@@ -72,7 +72,7 @@ export const ventures = {
     { name: "IT Traders Pakistan", summary: "The parent company behind the ecommerce businesses.",
       about: "The Lahore company behind three ecommerce brands: The Bare Edit, Protect It and Pause It. Between them they sell jewellery, car accessories and self-care products online.", photo: img("biz-05-it-traders"), wordmark: "IT TRADERS" },
     { name: "AJ Sourcing Limited", summary: "Sourcing products from China to anywhere in the world.",
-      about: "Sources products from China for businesses anywhere in the world. The Hong Kong team finds manufacturers, coordinates production, inspects quality and arranges delivery to your door.", photo: img("biz-06-aj-sourcing"), logo: "/logos/aj.svg" },
+      about: "Sources products from China for businesses anywhere in the world. The Hong Kong team finds manufacturers, coordinates production, inspects quality and arranges delivery to your door.", photo: img("biz-06-aj-sourcing"), logo: "/logos/aj.svg", href: "https://www.ajsourcing.com.hk/" },
     { name: "The Bare Edit", summary: "An everyday jewellery brand.",
       about: "Jewellery made for every day: necklaces, bracelets, bangles, rings, earrings and anklets. Quietly elevated pieces, designed to be worn on repeat.", photo: img("biz-07-bare-edit"), logo: "/logos/bare-edit.svg", href: "https://www.thebareedit.pk/" },
     { name: "Protect It", summary: "A car accessories brand.",
