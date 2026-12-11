@@ -1438,7 +1438,8 @@ a {
     margin-left: 20px;
   }
   .c-photo {
-    height: 252px;
+    width: 70%;
+    height: 330px;
   }
 }
 
