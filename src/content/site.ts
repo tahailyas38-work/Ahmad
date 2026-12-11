@@ -1,8 +1,7 @@
 /**
  * All public copy lives here.
  *
- * No photographs of Ahmad are used. All photos are free Unsplash stock
- * (cities, factory, port, markets).
+ * No photographs of Ahmad are used. The photos are generated; the prompts are in IMAGE-PROMPTS.md.
  *
  * `linkedin` stays blank until the real one is known; LinkedIn links are hidden while it is.
  */
@@ -63,31 +62,31 @@ export const ventures = {
   line: "Companies I direct or founded, an investment, and the parent behind the ecommerce brands.",
   items: [
     { name: "AFJA Trading Limited", summary: "Garments manufacturing.",
-      about: "Makes woven and knit garments for apparel brands around the world, from casualwear and sportswear to uniforms. Founded in 2007, with production in China and Vietnam.", photo: img("work-manufacturing"), logo: "/logos/afja.svg", href: "https://www.afjatrading.com/" },
+      about: "Makes woven and knit garments for apparel brands around the world, from casualwear and sportswear to uniforms. Founded in 2007, with production in China and Vietnam.", photo: img("biz-01-afja"), logo: "/logos/afja.svg", href: "https://www.afjatrading.com/" },
     { name: "F&A Sourcing Limited", summary: "Garments manufacturing and apparel sourcing.",
-      about: "Works alongside AFJA Trading to manufacture garments and source apparel for brands. Together they take an order from fabric and first sample through to production and shipping.", photo: img("journey-factory"), logo: "/logos/fa.svg" },
+      about: "Works alongside AFJA Trading to manufacture garments and source apparel for brands. Together they take an order from fabric and first sample through to production and shipping.", photo: img("biz-02-fa-sourcing"), logo: "/logos/fa.svg" },
     { name: "Van‑ber", summary: "A technology venture developed around a gap in local transportation in Hong Kong.",
-      about: "A technology venture built around a gap in local transportation in Hong Kong. I presented it to investors at a London bootcamp, through Cyberport’s University Partnership Programme.", photo: img("journey-hong-kong-street"), logo: "/logos/vanber.svg" },
+      about: "A technology venture built around a gap in local transportation in Hong Kong. I presented it to investors at a London bootcamp, through Cyberport’s University Partnership Programme.", photo: img("biz-03-vanber"), logo: "/logos/vanber.svg" },
     { name: "Phantom Imports", summary: "Imports cars from Japan and sells them in Pakistan.",
-      about: "Imports cars from Japan and sells them in Pakistan. I invested in 2024, alongside my investments in real estate, stocks and commodities.", photo: img("journey-port"), logo: "/logos/phantom-imports.svg" },
+      about: "Imports cars from Japan and sells them in Pakistan. I invested in 2024, alongside my investments in real estate, stocks and commodities.", photo: img("biz-04-phantom-imports"), logo: "/logos/phantom-imports.svg" },
     { name: "IT Traders Pakistan", summary: "The parent company behind the ecommerce businesses.",
-      about: "The Lahore company behind three ecommerce brands: The Bare Edit, Protect It and Pause It. Between them they sell jewellery, car accessories and self-care products online.", photo: img("hero-hong-kong"), wordmark: "IT TRADERS" },
+      about: "The Lahore company behind three ecommerce brands: The Bare Edit, Protect It and Pause It. Between them they sell jewellery, car accessories and self-care products online.", photo: img("biz-05-it-traders"), wordmark: "IT TRADERS" },
     { name: "AJ Sourcing Limited", summary: "Sourcing products from China to anywhere in the world.",
-      about: "Sources products from China for businesses anywhere in the world. The Hong Kong team finds manufacturers, coordinates production, inspects quality and arranges delivery to your door.", photo: img("work-sourcing"), logo: "/logos/aj.svg" },
+      about: "Sources products from China for businesses anywhere in the world. The Hong Kong team finds manufacturers, coordinates production, inspects quality and arranges delivery to your door.", photo: img("biz-06-aj-sourcing"), logo: "/logos/aj.svg" },
     { name: "The Bare Edit", summary: "An everyday jewellery brand.",
-      about: "Jewellery made for every day: necklaces, bracelets, bangles, rings, earrings and anklets. Quietly elevated pieces, designed to be worn on repeat.", photo: img("work-consumer"), logo: "/logos/bare-edit.svg", href: "https://www.thebareedit.pk/" },
+      about: "Jewellery made for every day: necklaces, bracelets, bangles, rings, earrings and anklets. Quietly elevated pieces, designed to be worn on repeat.", photo: img("biz-07-bare-edit"), logo: "/logos/bare-edit.svg", href: "https://www.thebareedit.pk/" },
     { name: "Protect It", summary: "A car accessories brand.",
-      about: "Car care and accessories for drivers in Pakistan, including screen protectors made for Haval and Jaecoo models, cleaning kits, leather care and car aroma.", photo: img("journey-hong-kong-street"), logo: "/logos/protect-it.svg", href: "https://www.protectit.pk/" },
+      about: "Car care and accessories for drivers in Pakistan, including screen protectors made for Haval and Jaecoo models, cleaning kits, leather care and car aroma.", photo: img("biz-08-protect-it"), logo: "/logos/protect-it.svg", href: "https://www.protectit.pk/" },
     { name: "Pause It", summary: "Products designed to help pause everyday discomfort.",
-      about: "Small products for life’s everyday interruptions: patches and self-care for sleep, travel and cramps. Pause the interruption, then get on with the day.", photo: img("work-real-estate"), logo: "/logos/pause-it.svg", href: "https://pauseit.pk/" },
+      about: "Small products for life’s everyday interruptions: patches and self-care for sleep, travel and cramps. Pause the interruption, then get on with the day.", photo: img("biz-09-pause-it"), logo: "/logos/pause-it.svg", href: "https://pauseit.pk/" },
   ] satisfies Venture[],
 };
 
 export const before = {
   title: ["STARTED IN", "GARMENTS"],
   cards: [
-    { title: "Making clothes.", tag: "MANUFACTURING · 2022", photo: img("journey-factory"), r: -7 },
-    { title: "Sourcing for brands.", tag: "APPAREL · 2022", photo: img("work-sourcing"), r: 6 },
+    { title: "Making clothes.", tag: "MANUFACTURING · 2022", photo: img("start-01-making"), r: -7 },
+    { title: "Sourcing for brands.", tag: "APPAREL · 2022", photo: img("start-02-sourcing"), r: 6 },
   ],
 };
 
@@ -109,12 +108,12 @@ export const journey = {
   heading: "My journey",
   line: "From the factory floor to new brands, one company at a time.",
   items: [
-    { year: "2022", title: "AFJA Trading and F&A Sourcing", text: "Started in garments: manufacturing in Hong Kong and China, and sourcing apparel for brands.", photo: img("work-manufacturing") },
-    { year: "2024", title: "Phantom Imports", text: "Invested in importing cars from Japan to sell in Pakistan.", photo: img("journey-port") },
-    { year: "2025", title: "Van‑ber", text: "Built a technology venture around a gap in local transportation in Hong Kong.", photo: img("journey-hong-kong-street") },
-    { year: "CUPP", title: "London bootcamp", text: "Selected through Cyberport’s University Partnership Programme to attend the London bootcamp and present Van‑ber to investors.", photo: img("london-tower-bridge") },
-    { year: "2026", title: "AJ Sourcing and IT Traders", text: "Sourcing from China to anywhere, and the parent company behind three consumer brands in Pakistan.", photo: img("work-sourcing") },
-    { year: "2026", title: "The Bare Edit, Protect It, Pause It", text: "Three consumer brands launched in Pakistan: jewellery, car accessories and everyday comfort.", photo: img("work-consumer") },
+    { year: "2022", title: "AFJA Trading and F&A Sourcing", text: "Started in garments: manufacturing in Hong Kong and China, and sourcing apparel for brands.", photo: img("journey-01-garments") },
+    { year: "2024", title: "Phantom Imports", text: "Invested in importing cars from Japan to sell in Pakistan.", photo: img("journey-02-cars") },
+    { year: "2025", title: "Van‑ber", text: "Built a technology venture around a gap in local transportation in Hong Kong.", photo: img("journey-03-vanber") },
+    { year: "CUPP", title: "London bootcamp", text: "Selected through Cyberport’s University Partnership Programme to attend the London bootcamp and present Van‑ber to investors.", photo: img("journey-04-london") },
+    { year: "2026", title: "AJ Sourcing and IT Traders", text: "Sourcing from China to anywhere, and the parent company behind three consumer brands in Pakistan.", photo: img("journey-05-sourcing") },
+    { year: "2026", title: "The Bare Edit, Protect It, Pause It", text: "Three consumer brands launched in Pakistan: jewellery, car accessories and everyday comfort.", photo: img("journey-06-brands") },
   ],
 };
 
@@ -124,14 +123,14 @@ export const places = {
   cta: "Work with me →",
   /** Floating photos: parallax speed, x, y, width, height (in a 1440 × 960 frame), rotation. */
   photos: [
-    { s: 0.15, x: 60, y: 90, w: 230, h: 290, r: -5, photo: img("hero-hong-kong") },
-    { s: 0.25, x: 330, y: 40, w: 200, h: 250, r: 4, photo: img("journey-factory") },
-    { s: 0.35, x: 1130, y: 70, w: 250, h: 300, r: 6, photo: img("london-tower-bridge") },
-    { s: 0.15, x: 920, y: 30, w: 180, h: 220, r: -4, photo: img("quote-towers") },
-    { s: 0.25, x: -20, y: 520, w: 260, h: 320, r: 4, photo: img("journey-port") },
-    { s: 0.35, x: 300, y: 600, w: 210, h: 260, r: -6, photo: img("work-technology") },
-    { s: 0.15, x: 940, y: 600, w: 220, h: 270, r: 5, photo: img("work-real-estate") },
-    { s: 0.25, x: 1190, y: 500, w: 230, h: 290, r: -3, photo: img("work-markets") },
+    { s: 0.15, x: 60, y: 90, w: 230, h: 290, r: -5, photo: img("wall-01-hong-kong") },
+    { s: 0.25, x: 330, y: 40, w: 200, h: 250, r: 4, photo: img("wall-02-garments") },
+    { s: 0.35, x: 1130, y: 70, w: 250, h: 300, r: 6, photo: img("wall-03-london") },
+    { s: 0.15, x: 920, y: 30, w: 180, h: 220, r: -4, photo: img("wall-07-property") },
+    { s: 0.25, x: -20, y: 520, w: 260, h: 320, r: 4, photo: img("wall-04-china") },
+    { s: 0.35, x: 300, y: 600, w: 210, h: 260, r: -6, photo: img("wall-08-commodities") },
+    { s: 0.15, x: 940, y: 600, w: 220, h: 270, r: 5, photo: img("wall-06-pakistan") },
+    { s: 0.25, x: 1190, y: 500, w: 230, h: 290, r: -3, photo: img("wall-05-japan") },
   ],
 };
 
@@ -144,6 +143,6 @@ export const contact = {
     { q: "Are you open to partnerships?", a: "Yes, for sourcing, manufacturing, technology or a brand you are building. I also invest in imports, real estate, stocks and commodities." },
     { q: "Where are you based?", a: "Hong Kong. The work runs across China, Japan, Pakistan and London." },
   ],
-  photo: img("quote-towers"),
+  photo: img("contact-01"),
   photoLabel: "Hong Kong",
 };
