@@ -1,4 +1,4 @@
-import { before, how } from "../content/site";
+import { before, emailHref, how } from "../content/site";
 
 export function HowIWork() {
   return (
@@ -28,7 +28,7 @@ export function HowIWork() {
               {how.line} <strong>{how.strong}</strong>
             </p>
           </div>
-          <a className="btn btn-navy btn-lg" href="#contact">
+          <a className="btn btn-gold btn-lg" href={emailHref}>
             {how.cta}
           </a>
         </div>

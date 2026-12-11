@@ -1,4 +1,4 @@
-import { places } from "../content/site";
+import { emailHref, places } from "../content/site";
 
 export function Places() {
   return (
@@ -27,7 +27,7 @@ export function Places() {
           <span className="dot dot-dark">.</span>
         </h2>
         <p>{places.line}</p>
-        <a className="btn btn-navy btn-lg" href="#contact">
+        <a className="btn btn-gold btn-lg" href={emailHref}>
           {places.cta}
         </a>
       </div>

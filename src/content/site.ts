@@ -94,7 +94,7 @@ export const how = {
   heading: "How I work",
   line: "Before any company exists, there is groundwork. These are the five things I do for every venture, which is why",
   strong: "I work across sourcing, manufacturing, technology, brands and investment at once.",
-  cta: "Work with me →",
+  cta: "Work with me",
   steps: [
     { title: "Source", text: "Find the right product and the right supplier. I source from China to anywhere in the world.", r: -4, dy: 0 },
     { title: "Manufacture", text: "Make it well, at a quality and scale that holds up. I manufacture garments in Hong Kong and China.", r: -7, dy: 34 },
@@ -124,7 +124,7 @@ export const journey = {
 export const places = {
   heading: "Hong Kong to the world",
   line: "Based in Hong Kong. Sourcing in China, cars from Japan, brands in Pakistan, and investors in London.",
-  cta: "Work with me →",
+  cta: "Start a conversation",
   /** Floating photos: parallax speed, x, y, width, height (in a 1440 × 960 frame), rotation. */
   photos: [
     { s: 0.15, x: 60, y: 90, w: 230, h: 290, r: -5, photo: img("wall-01-hong-kong") },

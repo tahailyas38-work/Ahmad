@@ -35,11 +35,11 @@ export function Contact() {
         </div>
         <div className="btn-row">
           <a className="btn btn-gold btn-lg" href={emailHref}>
-            Email me →
+            Email me
           </a>
           {links.linkedin ? (
             <a className="btn btn-outline btn-lg" href={links.linkedin} target="_blank" rel="noreferrer">
-              LinkedIn ↗
+              LinkedIn
             </a>
           ) : null}
         </div>

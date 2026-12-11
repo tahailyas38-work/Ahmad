@@ -15,7 +15,7 @@ export function Hero() {
               <p>{hero.line}</p>
               <div className="btn-row">
                 <a className="btn btn-gold btn-lg" href={hero.primary.href}>
-                  {hero.primary.label} <span aria-hidden="true">→</span>
+                  {hero.primary.label}
                 </a>
                 <a className="btn btn-ghost btn-lg" href={hero.secondary.href}>
                   {hero.secondary.label}
