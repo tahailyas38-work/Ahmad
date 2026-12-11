@@ -825,11 +825,11 @@ a {
   --rise: 0px;
   --tilt: 1;
   position: relative;
-  flex: 1 1 272px;
-  max-width: 272px;
-  min-height: 330px;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 360px;
   margin-top: var(--dy);
-  padding: 28px;
+  padding: 30px clamp(26px, 2.8vw, 44px) 30px clamp(18px, 2vw, 30px);
   border-radius: 22px;
   background: #fff;
   border: 1px solid #e4ded2;
@@ -841,7 +841,7 @@ a {
   transition: transform 0.62s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.38s;
 }
 .h-card + .h-card {
-  margin-left: -30px;
+  margin-left: -20px;
 }
 .h-card:hover {
   transform: translateY(-18px) rotate(0deg);
