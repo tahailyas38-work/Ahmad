@@ -108,12 +108,16 @@ export const journey = {
   heading: "My journey",
   line: "From the factory floor to new brands, one company at a time.",
   items: [
-    { year: "2022", title: "AFJA Trading and F&A Sourcing", text: "Started in garments: manufacturing in Hong Kong and China, and sourcing apparel for brands.", photo: img("journey-01-garments") },
+    { year: "2022", title: "AFJA Trading", text: "Started in garments, manufacturing in Hong Kong and China.", photo: img("journey-01-garments") },
+    { year: "2022", title: "F&A Sourcing", text: "Making garments and sourcing apparel for brands, with AFJA.", photo: img("journey-07-fa") },
     { year: "2024", title: "Phantom Imports", text: "Invested in importing cars from Japan to sell in Pakistan.", photo: img("journey-02-cars") },
-    { year: "2025", title: "Van‑ber", text: "Built a technology venture around a gap in local transportation in Hong Kong.", photo: img("journey-03-vanber") },
-    { year: "CUPP", title: "London bootcamp", text: "Selected through Cyberport’s University Partnership Programme to attend the London bootcamp and present Van‑ber to investors.", photo: img("journey-04-london") },
-    { year: "2026", title: "AJ Sourcing and IT Traders", text: "Sourcing from China to anywhere, and the parent company behind three consumer brands in Pakistan.", photo: img("journey-05-sourcing") },
-    { year: "2026", title: "The Bare Edit, Protect It, Pause It", text: "Three consumer brands launched in Pakistan: jewellery, car accessories and everyday comfort.", photo: img("journey-06-brands") },
+    { year: "2025", title: "Van‑ber", text: "A technology venture built on a transport gap in Hong Kong.", photo: img("journey-03-vanber") },
+    { year: "CUPP", title: "London bootcamp", text: "Selected through Cyberport to present Van‑ber to investors.", photo: img("journey-04-london") },
+    { year: "2026", title: "AJ Sourcing", text: "Sourcing products from China for businesses worldwide.", photo: img("journey-05-sourcing") },
+    { year: "2026", title: "IT Traders", text: "The parent company behind three consumer brands in Pakistan.", photo: img("journey-06-brands") },
+    { year: "2026", title: "The Bare Edit", text: "A jewellery brand in Pakistan, made for wearing every day.", photo: img("journey-08-bare-edit") },
+    { year: "2026", title: "Protect It", text: "Car accessories in Pakistan, from screen guards to car care.", photo: img("biz-08-protect-it") },
+    { year: "2026", title: "Pause It", text: "Patches and self‑care made to pause everyday discomfort.", photo: img("biz-09-pause-it") },
   ],
 };
 

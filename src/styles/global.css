@@ -947,7 +947,7 @@ a {
 .j-card {
   position: relative;
   flex: 0 0 auto;
-  width: min(460px, 32vw);
+  width: clamp(340px, 32vw, 460px);
   height: min(560px, 62vh);
   border-radius: 22px;
   overflow: hidden;
@@ -993,9 +993,10 @@ a {
 }
 .j-card p {
   margin-top: 14px;
+  max-width: 340px;
   font-size: clamp(15px, 1.2vw, 17px);
   line-height: 1.5;
-  text-wrap: pretty;
+  text-wrap: balance;
   color: #d8dfe7;
 }
 
@@ -1338,7 +1339,7 @@ a {
     gap: 14px;
   }
   .j-card {
-    width: 80vw;
+    width: min(84vw, 460px);
     height: 110vw;
     max-height: 520px;
     scroll-snap-align: center;
