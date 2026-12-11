@@ -1242,35 +1242,42 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
-    margin: 20px 0 16px;
+    gap: 20px;
+    margin: 24px 0 22px;
   }
   .v-steps button {
-    display: inline-flex;
-    padding: 12px;
-    border: 0;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid rgba(201, 164, 106, 0.45);
+    border-radius: 50%;
     background: none;
-    color: var(--cream);
+    color: var(--gold);
     cursor: pointer;
-    transition: opacity 0.3s;
+    transition: opacity 0.3s, background 0.2s;
+  }
+  .v-steps button:active {
+    background: rgba(201, 164, 106, 0.16);
   }
   .v-steps button:disabled {
-    opacity: 0.25;
+    opacity: 0.3;
   }
   .v-ticks {
     display: flex;
     align-items: center;
-    gap: 9px;
-    height: 30px;
+    gap: 8px;
   }
   .v-ticks span {
-    width: 1.5px;
-    height: 14px;
-    background: #4a5a6d;
-    transition: height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.35s;
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: #3d4b5c;
+    transition: width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.35s;
   }
   .v-ticks .on {
-    height: 30px;
+    width: 26px;
     background: var(--gold);
   }
   .v-now {
