@@ -4,14 +4,13 @@
  * No photographs of Ahmad are used. All photos are free Unsplash stock
  * (cities, factory, port, markets).
  *
- * `email` and `linkedin` stay blank until the real ones are known. While they
- * are blank, email buttons point to the contact section and LinkedIn links are hidden.
+ * `linkedin` stays blank until the real one is known; LinkedIn links are hidden while it is.
  */
 
 const img = (name: string) => `/images/${name}.jpg`;
 
 export const links = {
-  email: "",
+  email: "ahmad@ahj.com.hk",
   linkedin: "",
 };
 

@@ -24,4 +24,4 @@ Under 900px the pins give way to plain stacks: the businesses become captioned p
 ## Still to fill in
 New photos: the prompts are in `IMAGE-PROMPTS.md`.
 
-`links.email` and `links.linkedin` in `src/content/site.ts` are blank. While they are blank, email buttons go to the contact section and LinkedIn links are hidden.
+`links.linkedin` in `src/content/site.ts` is blank, so LinkedIn links are hidden.
