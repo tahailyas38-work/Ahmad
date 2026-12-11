@@ -44,20 +44,19 @@ export function useScrollFx(onActiveVenture: (k: number) => void) {
     const hcards = $$<HTMLElement>("[data-hcard]");
     const jPin = $<HTMLElement>('[data-pin="journey"]');
     const jTrack = $<HTMLElement>("[data-jtrack]");
+    const jStick = jPin?.firstElementChild as HTMLElement | null;
+    const vTrack = $<HTMLElement>("[data-vtrack]");
     const wall = $$<HTMLElement>("[data-speed]");
 
+    // Measured from the pinned screen, not the window: a phone's window height
+    // changes as its address bar slides away.
     let jDist = 0;
+    let jView = 0;
     const size = () => {
-      const vh = window.innerHeight;
-      if (jPin && jTrack) {
-        if (desk.matches && !still) {
-          jDist = Math.max(0, jTrack.scrollWidth - document.documentElement.clientWidth);
-          jPin.style.height = `${vh + jDist}px`;
-        } else {
-          jDist = 0;
-          jPin.style.height = "";
-          jTrack.style.transform = "";
-        }
+      if (jPin && jTrack && jStick && !still) {
+        jView = jStick.offsetHeight;
+        jDist = Math.max(0, jTrack.scrollWidth - document.documentElement.clientWidth);
+        jPin.style.height = `${jView + jDist}px`;
       }
     };
 
@@ -67,7 +66,7 @@ export function useScrollFx(onActiveVenture: (k: number) => void) {
 
       // Hero: shrinks to the centre and fades until the screen is clear.
       if (heroCard) {
-        const q = isDesk && !still ? pinProgress(heroPin, vh) : 0;
+        const q = still ? 0 : pinProgress(heroPin, vh);
         heroCard.style.transform = q ? `scale(${1 - 0.82 * ease(q)})` : "";
         const o = 1 - clamp((q - 0.4) / 0.5);
         heroCard.style.opacity = String(o);
@@ -75,10 +74,9 @@ export function useScrollFx(onActiveVenture: (k: number) => void) {
         heroCard.style.borderRadius = `${24 + q * 40}px`;
       }
 
-      // Reveal: shares the screen with the shrinking hero on desktop, so the mark
-      // starts drawing while the hero is still leaving. `s` is in screens scrolled;
-      // on phones it starts as the section comes into view.
-      const s = still || !revealPin ? 9 : -revealPin.getBoundingClientRect().top / vh + (isDesk ? 0 : 0.4);
+      // Reveal: shares the screen with the shrinking hero, so the mark starts drawing
+      // while the hero is still leaving. `s` is in screens scrolled.
+      const s = still || !revealPin ? 9 : -revealPin.getBoundingClientRect().top / vh;
       const d = clamp((s - 0.1) / 0.28);
       const f = clamp((s - 0.34) / 0.2);
       const tx = clamp((s - 0.48) / 0.18);
@@ -97,13 +95,14 @@ export function useScrollFx(onActiveVenture: (k: number) => void) {
         words.forEach((w, k) => w.classList.toggle("lit", k < lit));
       }
 
-      // Ventures: the photo nearest the middle of the screen is active.
+      // Ventures: the photo nearest the middle of the screen is active
+      // (down the page on desktop, across the swipeable row on phones).
       if (photos.length) {
         let best = 0;
         let bd = Infinity;
         photos.forEach((el, k) => {
           const r = el.getBoundingClientRect();
-          const dd = Math.abs(r.top + r.height / 2 - vh / 2);
+          const dd = isDesk ? Math.abs(r.top + r.height / 2 - vh / 2) : Math.abs(r.left + r.width / 2 - window.innerWidth / 2);
           if (dd < bd) {
             bd = dd;
             best = k;
@@ -130,16 +129,18 @@ export function useScrollFx(onActiveVenture: (k: number) => void) {
 
       // How I work: cards rise into place and settle at their tilt.
       if (how && !still) {
-        const hp = clamp(1 - how.getBoundingClientRect().top / vh);
+        const top = how.getBoundingClientRect().top;
         hcards.forEach((c, k) => {
-          c.style.setProperty("--rise", `${(1 - hp) * (80 + k * 30)}px`);
+          // Stacked on phones, so there each card rises as it comes into view.
+          const hp = isDesk ? clamp(1 - top / vh) : clamp((vh - top - c.offsetTop) / (vh * 0.4));
+          c.style.setProperty("--rise", `${(1 - hp) * (isDesk ? 80 + k * 30 : 90)}px`);
           c.style.setProperty("--tilt", String(0.4 + hp * 0.6));
         });
       }
 
       // Journey: the pinned track slides sideways.
       if (jPin && jTrack && jDist) {
-        jTrack.style.transform = `translateX(${-pinProgress(jPin, vh) * jDist}px)`;
+        jTrack.style.transform = `translateX(${-pinProgress(jPin, jView) * jDist}px)`;
       }
 
       // Photo wall: each photo drifts at its own speed.
@@ -164,8 +165,30 @@ export function useScrollFx(onActiveVenture: (k: number) => void) {
       tick();
     };
 
+    // Swiping the pinned journey sideways moves it too.
+    let tx0 = 0;
+    let ty0 = 0;
+    let sideways: boolean | null = null;
+    const onTouchStart = (e: TouchEvent) => {
+      tx0 = e.touches[0].clientX;
+      ty0 = e.touches[0].clientY;
+      sideways = null;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      const { clientX: x, clientY: y } = e.touches[0];
+      if (sideways === null) {
+        if (Math.hypot(x - tx0, y - ty0) < 8) return;
+        sideways = Math.abs(x - tx0) > Math.abs(y - ty0);
+      }
+      if (sideways && jDist) window.scrollBy({ top: tx0 - x, behavior: "instant" });
+      tx0 = x;
+    };
+
     size();
     tick();
+    jTrack?.addEventListener("touchstart", onTouchStart, { passive: true });
+    jTrack?.addEventListener("touchmove", onTouchMove, { passive: true });
+    vTrack?.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     desk.addEventListener("change", onResize);
@@ -173,6 +196,9 @@ export function useScrollFx(onActiveVenture: (k: number) => void) {
     window.addEventListener("load", onResize);
     return () => {
       cancelAnimationFrame(raf);
+      jTrack?.removeEventListener("touchstart", onTouchStart);
+      jTrack?.removeEventListener("touchmove", onTouchMove);
+      vTrack?.removeEventListener("scroll", onScroll);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       desk.removeEventListener("change", onResize);

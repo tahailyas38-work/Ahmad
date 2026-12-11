@@ -35,7 +35,7 @@ export function Splash() {
       document.documentElement.classList.add("splash-leaving");
       const target = document.querySelector(".hero-mark")?.getBoundingClientRect();
       const from = mark.current?.getBoundingClientRect();
-      const canFly = fly && target && from && target.top >= 0 && target.bottom <= window.innerHeight;
+      const canFly = fly && target?.width && from && target.top >= 0 && target.bottom <= window.innerHeight;
       const ms = canFly ? FLY_MS : FADE_MS;
       const opts: KeyframeAnimationOptions = { duration: ms, easing: "cubic-bezier(0.7, 0, 0.2, 1)", fill: "forwards" };
       bg.current?.animate({ opacity: [1, 0] }, opts);

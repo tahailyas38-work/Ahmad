@@ -102,6 +102,7 @@ a {
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   text-decoration: none;
   border-radius: 10px;
@@ -155,7 +156,7 @@ a {
   height: 210vh;
 }
 /* The mark draws behind the hero as the hero shrinks: both pins share one screen. */
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .hero-pin {
     pointer-events: none;
   }
@@ -600,22 +601,6 @@ a {
   height: 100%;
   object-fit: cover;
 }
-.v-photo::after {
-  content: "";
-  position: absolute;
-  inset: 55% 0 0;
-  background: linear-gradient(180deg, rgba(10, 14, 20, 0), rgba(10, 14, 20, 0.85));
-}
-.v-caption {
-  position: absolute;
-  z-index: 1;
-  left: 24px;
-  right: 24px;
-  bottom: 22px;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--cream);
-}
 .v-list {
   list-style: none;
   margin: 0;
@@ -718,10 +703,9 @@ a {
     padding-block: 7px;
   }
 }
-/* On desktop the list describes the business, so the photo stays clean. */
+/* Phones swipe through the photos instead; see the end of this file. */
 @media (min-width: 900px) {
-  .v-caption,
-  .v-photo::after {
+  .v-swipe {
     display: none;
   }
 }
@@ -1144,37 +1128,52 @@ a {
   color: var(--cream);
 }
 
-/* Tablet and phone: the pins that need width give way to plain stacks. */
+/* Tablet and phone: the same scroll effects, laid out for a narrow screen. */
 @media (max-width: 899px) {
-  .hero-pin {
-    height: auto;
-  }
-  .hero-pin > .stick {
-    position: relative;
-    height: auto;
-    overflow: visible;
-  }
-  .hero {
-    padding: 88px 14px 14px;
-  }
   .hero-card {
-    position: relative;
-    inset: auto;
+    inset: 76px 14px 14px;
     flex-direction: column-reverse;
-    align-items: flex-start;
-    padding: 28px 22px 32px;
-    gap: 8px;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 20px 22px 22px;
   }
-  .hero-art {
-    width: 100%;
-    max-width: 420px;
-    align-self: center;
+  .hero-copy {
+    flex-shrink: 0;
+    gap: 16px;
+    max-width: none;
   }
   .hero h1 {
-    font-size: clamp(36px, 9vw, 52px);
+    font-size: clamp(30px, 8.8vw, 52px);
   }
-  .reveal-pin {
-    height: 180vh;
+  .hero-copy > p {
+    font-size: clamp(15px, 2.4vw, 18px);
+    line-height: 1.55;
+  }
+  .hero-copy .btn-row {
+    flex-direction: column;
+    padding-top: 4px;
+  }
+  .hero-art {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    max-width: 520px;
+    align-self: center;
+    aspect-ratio: auto;
+  }
+  .hero-mark {
+    left: 50%;
+    top: 50%;
+    width: auto;
+    height: 80%;
+    max-width: 80%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+  }
+  .hero-tag {
+    padding: 7px 11px;
+    font-size: 12px;
   }
   .reveal-box {
     height: 420px;
@@ -1211,60 +1210,128 @@ a {
     display: none;
   }
   .v-intro {
-    margin-bottom: 40px;
+    margin-bottom: 32px;
+    gap: 16px;
   }
   .v-photos {
-    padding: 0;
-    gap: 20px;
+    --card: min(80vw, 420px, 42svh);
+    position: relative;
+    flex-direction: row;
+    gap: 14px;
+    margin: 0 -20px;
+    padding: 0 calc((100vw - var(--card)) / 2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .v-photos::-webkit-scrollbar {
+    display: none;
   }
   .v-photo {
+    flex: 0 0 var(--card);
     height: auto;
     aspect-ratio: 4 / 5;
+    scroll-snap-align: center;
+    opacity: 0.4;
+    transition: opacity 0.4s ease;
   }
-  .v-photo::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(10, 14, 20, 0) 35%, rgba(10, 14, 20, 0.78) 68%, rgba(10, 14, 20, 0.95) 100%);
+  .v-photo.on {
+    opacity: 1;
   }
-  .v-caption {
-    position: absolute;
-    z-index: 1;
-    left: 22px;
-    right: 22px;
-    bottom: 20px;
+  .v-steps {
     display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 15px;
-    line-height: 1.5;
-    color: #c9d2dc;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 20px 0 16px;
   }
-  .v-caption strong {
-    font: 400 26px/1.1 var(--display);
+  .v-steps button {
+    display: inline-flex;
+    padding: 12px;
+    border: 0;
+    background: none;
     color: var(--cream);
+    cursor: pointer;
+    transition: opacity 0.3s;
   }
-  .v-caption .v-num {
+  .v-steps button:disabled {
+    opacity: 0.25;
+  }
+  .v-ticks {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 30px;
+  }
+  .v-ticks span {
+    width: 1.5px;
+    height: 14px;
+    background: #4a5a6d;
+    transition: height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.35s;
+  }
+  .v-ticks .on {
+    height: 30px;
+    background: var(--gold);
+  }
+  .v-now {
+    max-width: 460px;
+    /* Holds the tallest business, so the page below doesn't jump. */
+    min-height: 222px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .v-now h3 {
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .v-now p {
+    margin: 12px 0 14px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: #c9d2dc;
+    text-wrap: pretty;
+    animation: rise-in 0.4s ease both;
+  }
+  .v-now a {
     color: var(--gold);
+    font-size: 15px;
+    text-underline-offset: 4px;
   }
-  .v-caption a {
-    color: var(--gold);
-    font-size: 14px;
-  }
+  /* One card off each edge, with the title between them. */
   .b-card {
-    top: auto;
-    bottom: 8vh;
-    translate: none;
-    width: 42vw;
+    width: min(42vw, 22svh, 280px);
   }
   .b-card-0 {
-    left: 16px;
+    top: 84px;
+    left: -5vw;
+    translate: none;
   }
   .b-card-1 {
-    right: 16px;
+    top: auto;
+    bottom: 36px;
+    right: -5vw;
+    translate: none;
+  }
+  .b-card-text {
+    left: calc(5vw + 14px);
+    right: 14px;
+    bottom: 16px;
+  }
+  .b-card-1 .b-card-text {
+    left: 16px;
+    right: calc(5vw + 8px);
+  }
+  .b-card-title {
+    font-size: 20px;
+  }
+  .b-card-tag {
+    font-size: 10px;
+    letter-spacing: 0.08em;
   }
   .b-title {
-    margin-top: -24vh;
+    margin-top: 5svh;
+    font-size: clamp(44px, 13.5vw, 96px);
   }
   .how {
     padding: 80px 20px 90px;
@@ -1287,19 +1354,18 @@ a {
     min-height: 0;
     margin-top: 0;
     flex: none;
-    transform: rotate(calc(var(--r) * 0.3));
+    transform: translateY(var(--rise)) rotate(calc(var(--r) * var(--tilt) * 0.3));
   }
   .h-card + .h-card {
     margin-left: 0;
   }
-  .journey-pin .stick {
-    position: relative;
-    height: auto;
-    overflow: visible;
+  /* Behind the pinned screen when the phone's address bar slides away. */
+  .journey-pin {
+    background: var(--paper);
   }
   .journey {
-    padding: 90px 0;
-    gap: 36px;
+    padding: 84px 0 24px;
+    gap: clamp(16px, 4svh, 36px);
   }
   .j-head {
     flex-direction: column;
@@ -1307,23 +1373,14 @@ a {
     gap: 16px;
     padding: 0 20px;
   }
-  .j-track-wrap {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .j-track-wrap::-webkit-scrollbar {
-    display: none;
-  }
   .j-track {
     padding: 0 20px;
     gap: 14px;
+    touch-action: pan-y;
   }
   .j-card {
     width: min(84vw, 460px);
-    height: 110vw;
-    max-height: 520px;
-    scroll-snap-align: center;
+    height: min(110vw, 520px, 60svh);
   }
   .j-card-text {
     left: 22px;
@@ -1378,11 +1435,53 @@ a {
   .nav-brand {
     border-right: 0;
   }
+}
+
+/* Short phones: the words and buttons come first, then the mark. */
+@media (max-width: 899px) and (max-height: 620px) {
   .hero-tag {
-    padding: 8px 12px;
+    display: none;
   }
-  .b-title {
-    font-size: 48px;
+}
+@media (max-width: 899px) and (max-height: 540px) {
+  .hero-art {
+    display: none;
+  }
+  .hero-card {
+    justify-content: center;
+  }
+}
+@media (max-width: 899px) and (max-height: 500px) and (orientation: landscape) {
+  .hero-copy h1 {
+    font-size: clamp(26px, 4.4vw, 36px);
+  }
+  .hero-copy p {
+    max-width: none;
+    margin-top: 10px;
+  }
+  .hero-copy .btn-row {
+    margin-top: 16px;
+    flex-direction: row;
+  }
+  .hero-copy .btn {
+    flex: 1;
+  }
+  .b-card-1 {
+    bottom: 20px;
+  }
+  .j-head p {
+    display: none;
+  }
+}
+
+/* No pinning without motion: the journey scrolls sideways by hand. */
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .journey-pin .stick {
+    position: relative;
+    height: auto;
+  }
+  .j-track-wrap {
+    overflow-x: auto;
   }
 }
 

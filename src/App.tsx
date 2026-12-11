@@ -9,7 +9,7 @@ import { Reveal } from "./components/Reveal";
 import { SiteHeader } from "./components/SiteHeader";
 import { Splash } from "./components/Splash";
 import { Ventures } from "./components/Ventures";
-import { reducedMotion, useScrollFx } from "./components/useScrollFx";
+import { DESKTOP, reducedMotion, useScrollFx } from "./components/useScrollFx";
 
 export default function App() {
   const [active, setActive] = useState(0);
@@ -20,7 +20,9 @@ export default function App() {
     const el = document.querySelector(`[data-vphoto="${k}"]`);
     if (!el) return;
     const r = el.getBoundingClientRect();
-    window.scrollBy({ top: r.top + r.height / 2 - window.innerHeight / 2, behavior: reducedMotion() ? "auto" : "smooth" });
+    const behavior = reducedMotion() ? "auto" : "smooth";
+    if (window.matchMedia(DESKTOP).matches) window.scrollBy({ top: r.top + r.height / 2 - window.innerHeight / 2, behavior });
+    else el.parentElement?.scrollBy({ left: r.left + r.width / 2 - window.innerWidth / 2, behavior });
   }, []);
 
   return (
