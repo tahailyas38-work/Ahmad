@@ -148,5 +148,4 @@ export const contact = {
     { q: "Where are you based?", a: "Hong Kong. The work runs across China, Japan, Pakistan and London." },
   ],
   photo: img("contact-01"),
-  photoLabel: "Hong Kong",
 };

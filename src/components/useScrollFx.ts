@@ -135,8 +135,11 @@ export function useScrollFx(onActiveVenture: (k: number) => void) {
         bcards.forEach((c, k) => {
           // Far enough to clear the edge, tilt and all.
           const out = k ? c.offsetParent!.clientWidth - c.offsetLeft + 60 : -(c.offsetLeft + c.offsetWidth + 60);
-          c.style.transform = `translate(${out * away}px, ${-bp * 120 * (k ? 1.4 : 1)}px)`;
-          c.style.rotate = `${Number(c.dataset.r) * (1 + bp + away)}deg`;
+          // On phones the cards sit above and below the title, so they part
+          // instead of both rising, which would carry one across the words.
+          const drift = isDesk ? -120 * (k ? 1.4 : 1) : k ? 40 : -120;
+          c.style.transform = `translate(${out * away}px, ${bp * drift}px)`;
+          c.style.rotate = `${Number(c.dataset.r) * (1 + bp * (isDesk ? 1 : 0.5) + away)}deg`;
         });
         if (btitle) {
           btitle.style.transform = `scale(${1 - Math.min(bp, 1) * 0.12})`;
@@ -164,7 +167,9 @@ export function useScrollFx(onActiveVenture: (k: number) => void) {
       if (!still) {
         wall.forEach((el) => {
           const r = (el.offsetParent ?? el).getBoundingClientRect();
-          el.style.translate = `0 ${(r.top + r.height / 2 - vh / 2) * Number(el.dataset.speed)}px`;
+          const drift = (r.top + r.height / 2 - vh / 2) * Number(el.dataset.speed);
+          // Phones have less room around the words, so the photos stay nearer home.
+          el.style.translate = `0 ${isDesk ? drift : clamp(drift * 0.2, -32, 32)}px`;
         });
       }
     };

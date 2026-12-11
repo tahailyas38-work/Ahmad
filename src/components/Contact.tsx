@@ -46,7 +46,6 @@ export function Contact() {
       </div>
       <div className="c-photo">
         <img src={contact.photo} alt="" loading="lazy" />
-        <p>{contact.photoLabel}</p>
       </div>
     </section>
   );

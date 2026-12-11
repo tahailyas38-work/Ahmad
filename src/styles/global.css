@@ -1113,20 +1113,6 @@ a {
   height: 100%;
   object-fit: cover;
 }
-.c-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(10, 14, 20, 0) 50%, rgba(10, 14, 20, 0.7) 100%);
-}
-.c-photo p {
-  position: absolute;
-  z-index: 1;
-  left: 28px;
-  bottom: 24px;
-  font: 400 22px var(--display);
-  color: var(--cream);
-}
 
 /* Tablet and phone: the same scroll effects, laid out for a narrow screen. */
 @media (max-width: 899px) {
@@ -1397,7 +1383,8 @@ a {
   }
   .places {
     height: auto;
-    padding: 260px 20px 250px;
+    /* Room for a photo row above and below, so none reaches the words. */
+    padding: calc(38vw + 120px) 20px;
   }
   .p-photo {
     width: 30vw !important;
@@ -1438,6 +1425,7 @@ a {
     margin-left: 20px;
   }
   .c-photo {
+    justify-self: center;
     width: 70%;
     height: 330px;
   }
